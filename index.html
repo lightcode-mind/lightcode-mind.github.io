@@ -526,7 +526,7 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
 <main class="copy">
   <section class="block" data-from="0" data-to=".15">
     <div class="kicker intro-in" style="--d:.9s">LightCode Mind</div>
-    <h1 class="intro-in" style="--d:1.1s" data-en="Individuality is at the heart of growth">Индивидуальность – в основе развития</h1>
+    <h1 class="intro-in hero-two-line" style="--d:1.1s" data-en="&lt;span&gt;Individuality&lt;/span&gt; &lt;span&gt;is at the heart of growth&lt;/span&gt;"><span>Индивидуальность —</span> <span>в основе развития</span></h1>
     <p class="intro-in" style="--d:1.4s" data-en="We create technologies that help digital products respect each person’s individuality, support self-discovery, unfold potential and deepen mutual understanding in relationships.">Мы создаём технологии, которые помогают цифровым продуктам учитывать индивидуальность человека, поддерживать самопознание, раскрытие потенциала и взаимопонимание в отношениях.</p>
     <div class="hint intro-in" style="--d:2.2s"><i></i><span data-en="Scroll to explore">Листайте</span></div>
   </section>
@@ -635,7 +635,7 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
     <div class="door-grid">
 <article class="door" id="partners" style="--c:#e3612f"><div class="kicker" data-en="Product partners">Продуктовым партнёрам</div><h3 data-en="Individuality in your product">Индивидуальность в вашем продукте</h3><p class="lcm-door-intro" data-en="For apps, games and communities. Personal profiles, avatars and tools for self-discovery and relationships in your product environment.">Для приложений, игр и сообществ. Персональные профили, аватары и инструменты самопознания и отношений в вашей продуктовой среде.</p><a class="btn main" href="https://t.me/arseny_viatkin" target="_blank" rel="noopener" data-en="Discuss a partnership">Обсудить партнёрство</a></article>
 <article class="door" id="investors" style="--c:#c99a12"><div class="kicker" data-en="Investors">Инвесторам</div><h3 data-en="Growing the technology">Развитие технологии</h3><p class="lcm-door-intro" data-en="For those who share our vision and want to support the development of technology for individuality, self-discovery and relationships.">Для тех, кто разделяет наше видение и хочет поддержать развитие технологий индивидуальности, самопознания и отношений.</p><a class="btn main" href="https://t.me/arseny_viatkin" target="_blank" rel="noopener" data-en="Discuss opportunities">Обсудить возможности</a></article>
-<article class="door" id="team" style="--c:#6a45d6"><div class="kicker" data-en="Co-creators and team">Соавторам и команде</div><h3 data-en="Create something new together">Создавать новое вместе</h3><p class="lcm-door-intro" data-en="For engineers, psychologists, researchers, system experts and product builders who share our philosophy.">Для разработчиков, психологов, исследователей, экспертов систем и продуктологов, которым близка наша философия.</p><a class="btn main" href="https://t.me/arseny_viatkin" target="_blank" rel="noopener" data-en="Tell us about yourself">Написать о себе</a></article>
+<article class="door" id="team" style="--c:#6a45d6"><div class="kicker" data-en="Co-creators and team">Соавторам и команде</div><h3 data-en="Bringing talents together">Объединяем таланты</h3><p class="lcm-door-intro" data-en="For engineers, psychologists, researchers, system experts and product builders who share our philosophy.">Для разработчиков, психологов, исследователей, экспертов систем и продуктологов, которым близка наша философия.</p><a class="btn main" href="https://t.me/arseny_viatkin" target="_blank" rel="noopener" data-en="Tell us about yourself">Написать о себе</a></article>
 </div>
 <section class="nots principles" aria-labelledby="nots-title">
       <div class="kicker" data-en="Principles">Принципы</div>
@@ -2767,7 +2767,7 @@ const nav=document.querySelector('.lcm-nav>div');if(nav){const b=make('button','
 const doors=[
  {id:'partners',kicker:['Продуктовым партнёрам','Product partners'],heading:['Индивидуальность в вашем продукте','Individuality in your product'],desc:['Для приложений, игр и сообществ. Персональные профили, аватары и инструменты самопознания и отношений в вашей продуктовой среде.','For apps, games and communities. Personal profiles, avatars and tools for self-discovery and relationships in your product environment.'],cta:['Обсудить партнёрство','Discuss a partnership']},
  {id:'investors',kicker:['Инвесторам','Investors'],heading:['Развитие технологии','Growing the technology'],desc:['Для тех, кто разделяет наше видение и хочет поддержать развитие технологий индивидуальности, самопознания и отношений.','For those who share our vision and want to support the development of technology for individuality, self-discovery and relationships.'],cta:['Обсудить возможности','Discuss opportunities']},
- {id:'team',kicker:['Соавторам и команде','Co-creators and team'],heading:['Создавать новое вместе','Create something new together'],desc:['Для разработчиков, психологов, исследователей, экспертов систем и продуктологов, которым близка наша философия.','For engineers, psychologists, researchers, system experts and product builders who share our philosophy.'],cta:['Написать о себе','Tell us about yourself']}
+ {id:'team',kicker:['Соавторам и команде','Co-creators and team'],heading:['Объединяем таланты','Bringing talents together'],desc:['Для разработчиков, психологов, исследователей, экспертов систем и продуктологов, которым близка наша философия.','For engineers, psychologists, researchers, system experts and product builders who share our philosophy.'],cta:['Написать о себе','Tell us about yourself']}
 ];
 for(const item of doors){const d=root.querySelector('#'+item.id);if(!d)continue;const title=d.querySelector('h3'),cta=d.querySelector('.btn');d.querySelectorAll('.part,.lcm-door-more,.lcm-door-intro').forEach(n=>n.remove());if(title){loc(title,...item.heading);title.after(make('p','lcm-door-intro',...item.desc));}const kicker=d.querySelector('.kicker');if(kicker)loc(kicker,...item.kicker);if(cta)loc(cta,...item.cta);const svg=d.querySelector('.lcm-door-art svg g');if(svg)svg.setAttribute('stroke',{partners:'#e3ba9e',investors:'#edd295',team:'#c0a6f6'}[item.id]);}
 root.querySelectorAll('.lcm-principle-art').forEach(n=>n.remove());
@@ -2936,6 +2936,33 @@ body.lcm-compact .lcm-3d-note{color:#c5b7d8!important}
 body.lcm-compact .lcm-final-panel .final.lcm-final-lines{width:100%;max-width:none!important;white-space:nowrap;text-wrap:initial;font-size:clamp(15px,3.05vw,40px)!important;line-height:1.30;letter-spacing:-.025em}
 @media(max-width:700px){body.lcm-compact .lcm-final-panel .final.lcm-final-lines{font-size:clamp(14px,4.1vw,27px)!important}}
 </style>
+
+<style id="lcm-hero-two-line-style">
+.copy .block:first-child .hero-two-line {
+  width:min(900px,calc(100vw - max(24px,env(safe-area-inset-left,0px)) - max(24px,env(safe-area-inset-right,0px))));
+  max-width:none; min-width:0; justify-self:start; text-wrap:nowrap;
+  font-size:min(68px,5.4vw,calc((100vw - 48px) / 15.5));
+}
+.hero-two-line > span {display:block;width:max-content;white-space:nowrap;}
+</style>
+<script id="lcm-hero-two-line-script">
+(()=>{
+ const h=document.querySelector('.hero-two-line');if(!h)return;
+ function fit(){
+   h.style.fontSize='';
+   const lines=[...h.children];if(!lines.length)return;
+   const available=h.clientWidth;
+   const preferred=Math.max(34,Math.min(68,innerWidth*.054));
+   if(available<=0)return;
+   h.style.fontSize=preferred+'px';
+   const used=Math.max(...lines.map(el=>el.getBoundingClientRect().width));
+   if(used>available-3)h.style.fontSize=Math.max(1,preferred*(available-3)/used)+'px';
+ }
+ fit();addEventListener('resize',fit,{passive:true});
+ if(document.fonts){document.fonts.ready.then(fit);document.fonts.addEventListener?.('loadingdone',fit);}
+ new MutationObserver(fit).observe(h,{childList:true});
+})();
+</script>
 
 </body>
 </html>
