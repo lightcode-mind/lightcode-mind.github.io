@@ -483,6 +483,24 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
 .pp-src { margin-top: 14px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
 .pp-src u { text-decoration: none; font-weight: 500; color: var(--light); border-bottom: 1px dotted var(--muted); cursor: pointer; }
 @media (max-width: 760px) { .pp-g { --lab: 52%; } .mx-pp .pp-row .pp-n { font-size: 20px; } .pp-row { grid-template-columns: 40px calc(var(--lab) - 40px) 1fr; } .pp-tx strong { font-size: 13px; } .pp-tx i { font-size: 8.5px; letter-spacing: .04em; } }
+
+/* December editorial update */
+.applications{display:grid;gap:24px;scroll-margin-top:32px}
+.app-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.app-grid article{min-width:0;border-radius:20px;overflow:hidden;border:1px solid rgba(23,20,31,.09);background:rgba(255,255,255,.62)}
+.app-art{display:block;width:100%;height:auto}
+.app-grid article>div{padding:18px;display:grid;gap:8px}
+.app-grid h3,.principle-grid h3{margin:0;font-size:17px;font-weight:500;line-height:1.35}
+.app-grid p,.principle-grid p,.example-card p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}
+.example-card{display:grid;gap:10px;padding:20px 24px;border:1px solid rgba(23,20,31,.1);border-radius:18px;max-width:760px}
+.principle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.principle-grid article{display:grid;align-content:start;gap:8px;padding:20px 0;border-top:1px solid rgba(23,20,31,.12)}
+.chip.foundation{flex-basis:100%;max-width:max-content;font-weight:500;border-width:2px}
+.block .demo-intro{font-size:14px;line-height:1.4}
+#code-note{min-height:1.4em}
+@media(max-width:1000px){.app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.principle-grid{grid-template-columns:1fr}.app-grid{gap:10px}.app-grid article>div{padding:12px}.app-grid h3{font-size:15px}.app-grid p{font-size:13.5px}.block .demo-intro{font-size:13px}.code .readout{display:none}.code .sample{display:block}.code .btn{white-space:normal}.block p.hyp{font-size:14px}}
+@media(max-width:360px){.app-grid{grid-template-columns:1fr}}
 </style>
 
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -499,7 +517,7 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
 <nav class="rail" aria-label="Разделы">
   <div data-step="0" data-en="Beam">Луч</div>
   <div data-step="1" data-en="Spectrum">Спектр</div>
-  <div data-step="2" data-en="Assembly">Сборка</div>
+  <div data-step="2" data-en="Attunement">Сонастройка</div>
   <div data-step="3" data-en="Your code">Ваш код</div>
   <div data-step="4" data-en="Core">Ядро</div>
   <div data-step="5" data-en="Goal">Цель</div>
@@ -508,27 +526,28 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
 <main class="copy">
   <section class="block" data-from="0" data-to=".15">
     <div class="kicker intro-in" style="--d:.9s">LightCode Mind</div>
-    <h1 class="intro-in" style="--d:1.1s" data-en="A person is more than their profile">Человек больше своего профиля</h1>
-    <p class="intro-in" style="--d:1.4s" data-en="A core that sees the whole person and plugs into products that lead them toward real life.">Ядро, которое видит человека целиком и встраивается в продукты, ведущие его к настоящей жизни.</p>
-    <div class="hint intro-in" style="--d:2.2s"><i></i><span data-en="Scroll">Листайте</span></div>
+    <h1 class="intro-in" style="--d:1.1s" data-en="Individuality is at the heart of growth">Индивидуальность — в основе развития</h1>
+    <p class="intro-in" style="--d:1.4s" data-en="We create technologies that help digital products respond to each person's individuality and support their journey of self-discovery and growth.">Мы создаём технологии, которые помогают цифровым продуктам учитывать индивидуальность человека и поддерживать его на пути самопознания и развития.</p>
+    <div class="hint intro-in" style="--d:2.2s"><i></i><span data-en="Scroll to explore">Листайте</div>
   </section>
 
   <section class="block" data-from=".17" data-to=".44">
     <div class="kicker" data-en="Spectrum">Спектр</div>
-    <h2 data-en="Six languages that have described people for millennia">Шесть языков, которыми тысячелетиями описывали человека</h2>
-    <p data-en="Each system sees its own colour: a sign, a number, a type. The seventh ray is psychology and context: the person and their life right now.">Каждая система видит свой цвет: знак, число, тип. Седьмой луч – психология и контекст: сам человек и его жизнь сейчас.</p>
+    <h2 data-en="The many facets of individuality">Многогранность индивидуальности</h2>
+    <p data-en="Symbolic traditions, modern systems of self-discovery and psychological approaches offer different perspectives on individuality. At the centre is the person: their story, experience and understanding of themselves.">Символические традиции, современные системы самопознания и психологические подходы предлагают разные взгляды на индивидуальность. В основе — Человек, его история, опыт и понимание себя.</p>
     <div class="chips" id="chips"></div>
   </section>
 
   <section class="block" data-from=".5" data-to=".74">
-    <div class="kicker" data-en="Assembly">Сборка</div>
-    <h2 data-en="Together they form a portrait">Вместе они складываются в портрет</h2>
-    <p data-en="Six systems are the ancient languages of the self. The seventh layer is psychology and the context of a life: gifts, shadows, stage of the path. Together they make a light code.">Шесть систем – древние языки о человеке. Седьмой слой – психология и контекст его жизни: дары, тени, этап пути. Вместе это световой код.</p>
+    <div class="kicker" data-en="Attunement">Сонастройка</div>
+    <h2 data-en="In tune with your own nature">В согласии со своей природой</h2>
+    <p data-en="Everyone has their own inner rhythm. Different systems invite us to notice new facets of ourselves, while personal experience gives them meaning. We explore how self-understanding can help people unfold their qualities and live in harmony with themselves.">У каждого свой внутренний ритм. Разные системы помогают заметить новые грани себя, а личный опыт наполняет их смыслом. Мы исследуем, как понимание себя помогает раскрывать качества и находить гармоничный способ жить.</p>
   </section>
 
   <section class="block code" data-from=".76" data-to=".9">
-    <div class="kicker" data-en="Your code">Ваш код</div>
+    <div class="kicker" data-en="Technology demo">Демонстрация технологии</div>
     <h2 data-en="Assemble your light code">Соберите свой световой код</h2>
+    <p class="demo-intro" data-en="One of the core’s mechanisms: a visual example based on birth data. Psychology and personal context are not included in this calculation.">Одна из механик ядра: визуальный пример по данным рождения. Психология и личный контекст в этот расчёт не входят.</p>
     <form class="birth" id="birth-form" novalidate>
       <label class="sr" for="birth" data-en="Date of birth">Дата рождения</label>
       <input id="birth" type="date" value="1991-03-14" min="1900-01-01" required>
@@ -539,21 +558,17 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
       <label class="sr" for="bcity" data-en="City of birth">Город рождения</label>
       <input id="bcity" list="cities" placeholder="город" data-en-ph="city" autocomplete="off">
       <datalist id="cities"></datalist>
-      <button class="btn main" type="submit" data-en="Assemble">Собрать</button>
+      <button class="btn main" type="submit" data-en="Explore your light code">Собрать световой код</button>
     </form>
     <ul class="readout" id="readout"></ul>
-    <div class="ctas">
-      <button class="btn main" type="button" id="open-avatar" data-en="Open the avatar">Открыть аватар</button>
-      <a class="btn" id="want-full" href="https://t.me/arseny_viatkin" target="_blank" rel="noopener" data-en="I want the full portrait">Хочу полный портрет</a>
-    </div>
     <div class="sample" id="code-note">пример · 14.03.1991 · введите свою дату</div>
   </section>
 
   <section class="block" data-from=".92" data-to="9">
     <div class="kicker" data-en="LightCode core">Ядро LightCode</div>
-    <h2 data-en="A lab and a core">Лаборатория и ядро</h2>
-    <p data-en="LightCode Mind researches how ancient systems and psychology help people live better – and turns it into a core and tools, such as a living avatar, for a few strong projects. The first partnerships are already underway.">LightCode Mind исследует, как древние системы и психология помогают человеку жить лучше, – и превращает это в ядро и инструменты, например живой аватар, для нескольких сильных проектов. Первые партнёрства уже в работе.</p>
-    <p class="hyp" data-en="Our hypothesis: the calculations describe a person’s nature – their avatar. The closer a person is attuned to it, the closer they are to their prime: the best, most harmonious version of themselves. And a person’s own words and the context of their life outweigh any calculation."><b>Наша гипотеза:</b> расчёты описывают природу человека – его аватар. Чем точнее человек с ней сонастроен, тем ближе он к своему прайму: лучшей, самой гармоничной версии себя. При этом слова человека и контекст его жизни весят больше любого расчёта.</p>
+    <h2 data-en="From self-discovery to unfolding potential">От самопознания к раскрытию потенциала</h2>
+    <p data-en="The LightCode Mind core brings together knowledge bases, interpretation methods and personal context. With our partners, we create ways to apply this knowledge in products, from avatars to individual practices.">Ядро LightCode Mind объединяет базы знаний, методы интерпретации и персональный контекст. Вместе с партнёрами мы создаём способы применять эти знания в продуктах — от аватара до индивидуальных практик.</p>
+    <p class="hyp" data-en="&lt;b&gt;Our hypothesis:&lt;/b&gt; understanding one's individuality helps people recognise their strengths and choose steps that suit them. Their own words and experience take priority."><b>Наша гипотеза:</b> понимание собственной индивидуальности помогает замечать свои сильные стороны и выбирать подходящие шаги. Слова и опыт самого человека имеют приоритет.</p>
     <div class="ctas">
       <a class="btn main" href="#partners" data-en="For partners">Партнёрам</a>
       <a class="btn" href="#investors" data-en="For investors">Инвесторам</a>
@@ -588,58 +603,61 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
     <div class="sample" id="pt-meta"></div>
     <div id="pt-list"></div>
     <div class="ctas">
-      <a class="btn main" id="want-full-2" href="https://t.me/arseny_viatkin" target="_blank" rel="noopener" data-en="I want the full portrait">Хочу полный портрет</a>
       <button class="btn" type="button" id="save-code" data-en="Story image" hidden>В сторис</button>
     </div>
-    <p class="pt-foot" data-en="This is a calculation. What makes the portrait alive is the seventh layer: psychology and the context of a life.">Это расчёт. Живым портрет делает седьмой слой: психология и контекст жизни.</p>
+    <p class="pt-foot" data-en="These are symbolic interpretations of calculated positions. Compare them with your experience; they do not define your personality. A fuller profile requires your participation.">Это символические интерпретации расчётных позиций. Сопоставляйте их со своим опытом; они не определяют вашу личность. Полный профиль требует вашего участия.</p>
   </div>
 </div>
 
 <section class="doors" id="doors" aria-labelledby="doors-title">
   <div class="doors-in">
+    <section class="applications" id="applications" aria-labelledby="applications-title">
+      <header class="doors-head"><div class="kicker" data-en="Applications">Применение</div><h2 id="applications-title" data-en="Individuality in different forms">Индивидуальность в разных формах</h2><p data-en="Directions in which we apply and develop the technology with our partners.">Направления, в которых мы применяем и развиваем технологию вместе с партнёрами.</p></header>
+      <div class="app-grid"><article><svg viewBox="0 0 320 180" class="app-art" aria-hidden="true" focusable="false"><defs><radialGradient id="appGlow0"><stop offset="0" stop-color="#6f587c" stop-opacity=".52"/><stop offset="1" stop-color="#151320" stop-opacity="0"/></radialGradient></defs><rect width="320" height="180" fill="#151320"/><ellipse cx="160" cy="90" rx="145" ry="90" fill="url(#appGlow0)"/><circle cx="13" cy="7" r="1.1" fill="#ddd1ee" opacity="0.16"/><circle cx="92" cy="54" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="171" cy="101" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="250" cy="148" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="9" cy="15" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="88" cy="62" r="1.1" fill="#ddd1ee" opacity="0.24"/><circle cx="167" cy="109" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="246" cy="156" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="5" cy="23" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="84" cy="70" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="163" cy="117" r="1.1" fill="#ddd1ee" opacity="0.32"/><circle cx="242" cy="164" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="1" cy="31" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="80" cy="78" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="159" cy="125" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="238" cy="172" r="1.1" fill="#ddd1ee" opacity="0.4"/><circle cx="317" cy="39" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="76" cy="86" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="155" cy="133" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="234" cy="0" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="313" cy="47" r="1.1" fill="#ddd1ee" opacity="0.16"/><circle cx="72" cy="94" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="151" cy="141" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="230" cy="8" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="309" cy="55" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="68" cy="102" r="1.1" fill="#ddd1ee" opacity="0.24"/><circle cx="147" cy="149" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="226" cy="16" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="305" cy="63" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="64" cy="110" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="143" cy="157" r="1.1" fill="#ddd1ee" opacity="0.32"/><circle cx="222" cy="24" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="301" cy="71" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="60" cy="118" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="139" cy="165" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="160" cy="83" r="56" fill="none" stroke="#9184c9" opacity=".42"/><ellipse cx="160" cy="92" rx="81" ry="26" transform="rotate(-22 160 92)" stroke="#cfac83" fill="none" opacity=".65"/><circle cx="160" cy="48" r="18" fill="none" stroke="#fff0c9" stroke-width="1.6"/><path d="M160 69 C125 69 123 96 117 119 M160 69 C195 69 197 96 203 119 M139 79 L145 118 L137 145 M181 79 L175 118 L183 145 M145 118 Q160 128 175 118" fill="none" stroke="#e9dcfa" stroke-width="2" stroke-linecap="round"/><circle cx="160" cy="92" r="6" fill="#fff2cf"/><path d="M160 66 V118" stroke="#e8c994" opacity=".7"/></svg><div><h3 data-en="Digital avatars">Цифровые аватары</h3><p data-en="Representing individuality and growth through qualities, appearance and personal experience.">Представление индивидуальности и её развития через качества, образ и личный опыт.</p></div></article>
+<article><svg viewBox="0 0 320 180" class="app-art" aria-hidden="true" focusable="false"><defs><radialGradient id="appGlow1"><stop offset="0" stop-color="#6f587c" stop-opacity=".52"/><stop offset="1" stop-color="#151320" stop-opacity="0"/></radialGradient></defs><rect width="320" height="180" fill="#151320"/><ellipse cx="160" cy="90" rx="145" ry="90" fill="url(#appGlow1)"/><circle cx="13" cy="7" r="1.1" fill="#ddd1ee" opacity="0.16"/><circle cx="92" cy="54" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="171" cy="101" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="250" cy="148" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="9" cy="15" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="88" cy="62" r="1.1" fill="#ddd1ee" opacity="0.24"/><circle cx="167" cy="109" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="246" cy="156" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="5" cy="23" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="84" cy="70" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="163" cy="117" r="1.1" fill="#ddd1ee" opacity="0.32"/><circle cx="242" cy="164" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="1" cy="31" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="80" cy="78" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="159" cy="125" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="238" cy="172" r="1.1" fill="#ddd1ee" opacity="0.4"/><circle cx="317" cy="39" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="76" cy="86" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="155" cy="133" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="234" cy="0" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="313" cy="47" r="1.1" fill="#ddd1ee" opacity="0.16"/><circle cx="72" cy="94" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="151" cy="141" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="230" cy="8" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="309" cy="55" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="68" cy="102" r="1.1" fill="#ddd1ee" opacity="0.24"/><circle cx="147" cy="149" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="226" cy="16" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="305" cy="63" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="64" cy="110" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="143" cy="157" r="1.1" fill="#ddd1ee" opacity="0.32"/><circle cx="222" cy="24" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="301" cy="71" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="60" cy="118" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="139" cy="165" r="0.55" fill="#ddd1ee" opacity="0.32"/><path d="M92 52 Q132 42 159 65 Q187 42 228 52 L228 133 Q188 123 159 143 Q131 123 92 133 Z" fill="#29263e" stroke="#c1b3e5" stroke-width="1.4"/><path d="M159 65 V143 M106 73 Q129 68 146 80 M106 89 Q129 84 146 96 M106 105 Q129 100 146 112 M173 80 Q193 67 214 73 M173 96 Q193 83 214 89 M173 112 Q193 99 214 105" fill="none" stroke="#e4c99d" opacity=".8"/><path d="M211 43 L235 18 M215 46 L239 22" stroke="#fff0cb" stroke-width="1.6" stroke-linecap="round"/></svg><div><h3 data-en="Personal journals">Персональные дневники</h3><p data-en="Self-observation, reflection and discovering personal patterns.">Самонаблюдение, осмысление опыта и обнаружение личных закономерностей.</p></div></article>
+<article><svg viewBox="0 0 320 180" class="app-art" aria-hidden="true" focusable="false"><defs><radialGradient id="appGlow2"><stop offset="0" stop-color="#6f587c" stop-opacity=".52"/><stop offset="1" stop-color="#151320" stop-opacity="0"/></radialGradient></defs><rect width="320" height="180" fill="#151320"/><ellipse cx="160" cy="90" rx="145" ry="90" fill="url(#appGlow2)"/><circle cx="13" cy="7" r="1.1" fill="#ddd1ee" opacity="0.16"/><circle cx="92" cy="54" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="171" cy="101" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="250" cy="148" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="9" cy="15" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="88" cy="62" r="1.1" fill="#ddd1ee" opacity="0.24"/><circle cx="167" cy="109" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="246" cy="156" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="5" cy="23" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="84" cy="70" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="163" cy="117" r="1.1" fill="#ddd1ee" opacity="0.32"/><circle cx="242" cy="164" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="1" cy="31" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="80" cy="78" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="159" cy="125" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="238" cy="172" r="1.1" fill="#ddd1ee" opacity="0.4"/><circle cx="317" cy="39" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="76" cy="86" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="155" cy="133" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="234" cy="0" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="313" cy="47" r="1.1" fill="#ddd1ee" opacity="0.16"/><circle cx="72" cy="94" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="151" cy="141" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="230" cy="8" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="309" cy="55" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="68" cy="102" r="1.1" fill="#ddd1ee" opacity="0.24"/><circle cx="147" cy="149" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="226" cy="16" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="305" cy="63" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="64" cy="110" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="143" cy="157" r="1.1" fill="#ddd1ee" opacity="0.32"/><circle cx="222" cy="24" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="301" cy="71" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="60" cy="118" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="139" cy="165" r="0.55" fill="#ddd1ee" opacity="0.32"/><rect x="99" y="40" width="80" height="112" rx="7" transform="rotate(-12 139 96)" fill="#302940" stroke="#b5a1db"/><rect x="143" y="33" width="79" height="114" rx="7" transform="rotate(11 182 90)" fill="#28263d" stroke="#e3c99e"/><circle cx="182" cy="85" r="24" fill="none" stroke="#e3c99e"/><path d="M182 59 L204 96 L160 96 Z M182 111 L160 74 L204 74 Z" fill="none" stroke="#d7c1eb"/><circle cx="182" cy="85" r="4" fill="#fff4ce"/></svg><div><h3 data-en="Personal products">Персональные продукты</h3><p data-en="Individual maps, books, practices and growth programmes.">Индивидуальные карты, книги, практики и программы развития.</p></div></article>
+<article><svg viewBox="0 0 320 180" class="app-art" aria-hidden="true" focusable="false"><defs><radialGradient id="appGlow3"><stop offset="0" stop-color="#6f587c" stop-opacity=".52"/><stop offset="1" stop-color="#151320" stop-opacity="0"/></radialGradient></defs><rect width="320" height="180" fill="#151320"/><ellipse cx="160" cy="90" rx="145" ry="90" fill="url(#appGlow3)"/><circle cx="13" cy="7" r="1.1" fill="#ddd1ee" opacity="0.16"/><circle cx="92" cy="54" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="171" cy="101" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="250" cy="148" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="9" cy="15" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="88" cy="62" r="1.1" fill="#ddd1ee" opacity="0.24"/><circle cx="167" cy="109" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="246" cy="156" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="5" cy="23" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="84" cy="70" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="163" cy="117" r="1.1" fill="#ddd1ee" opacity="0.32"/><circle cx="242" cy="164" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="1" cy="31" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="80" cy="78" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="159" cy="125" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="238" cy="172" r="1.1" fill="#ddd1ee" opacity="0.4"/><circle cx="317" cy="39" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="76" cy="86" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="155" cy="133" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="234" cy="0" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="313" cy="47" r="1.1" fill="#ddd1ee" opacity="0.16"/><circle cx="72" cy="94" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="151" cy="141" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="230" cy="8" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="309" cy="55" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="68" cy="102" r="1.1" fill="#ddd1ee" opacity="0.24"/><circle cx="147" cy="149" r="0.55" fill="#ddd1ee" opacity="0.32"/><circle cx="226" cy="16" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="305" cy="63" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="64" cy="110" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="143" cy="157" r="1.1" fill="#ddd1ee" opacity="0.32"/><circle cx="222" cy="24" r="0.55" fill="#ddd1ee" opacity="0.4"/><circle cx="301" cy="71" r="0.55" fill="#ddd1ee" opacity="0.16"/><circle cx="60" cy="118" r="0.55" fill="#ddd1ee" opacity="0.24"/><circle cx="139" cy="165" r="0.55" fill="#ddd1ee" opacity="0.32"/><ellipse cx="160" cy="95" rx="105" ry="49" transform="rotate(-12 160 95)" fill="none" stroke="#9582cc" opacity=".55"/><path d="M73 114 Q109 67 160 90 T244 65 M91 48 Q134 105 160 90 T214 143 M73 114 L214 143" fill="none" stroke="#d9bb8f" stroke-width="1.3" stroke-dasharray="3 5"/><g fill="#332b48" stroke="#cab8ed"><circle cx="73" cy="114" r="13"/><circle cx="91" cy="48" r="11"/><circle cx="244" cy="65" r="17"/><circle cx="214" cy="143" r="11"/></g><circle cx="160" cy="90" r="25" fill="#3c3454" stroke="#d9bb8f"/><circle cx="160" cy="90" r="8" fill="#fff0cb"/></svg><div><h3 data-en="Game worlds and communities">Игровые миры и сообщества</h3><p data-en="Personalised experiences, game mechanics and shared growth.">Персональные сценарии, игровые механики и совместный опыт развития.</p></div></article></div>
+      <div class="example-card"><div class="kicker" data-en="Personalisation example · proposed scenario">Пример персонализации · сценарий для проверки</div><p data-en="An interpretation suggests focusing on concentration. The person clarifies: “Once I start, I can focus easily. Starting is the hard part.” The product could then suggest a small first step.">Интерпретация предлагает обратить внимание на концентрацию. Человек уточняет: «Когда начну, я легко сосредотачиваюсь. Мне трудно именно начать». Тогда продукт может предложить маленький первый шаг.</p></div>
+    </section>
     <header class="doors-head goal" id="goal">
       <div class="kicker" data-en="Goal and approach">Цель и подход</div>
-      <h2 data-en="To feel yourself more deeply">Глубже чувствовать себя</h2>
-      <p data-en="We want people to live in tune with themselves – in real life, not on a screen. Clarity, depth, a connection with themselves and their higher Self, warmer relationships.">Мы хотим, чтобы люди жили в согласии с собой – в настоящей жизни, а не на экране. Ясность, глубина, связь с собой и со своим высшим «Я», более тёплые отношения.</p>
-      <p data-en="We put in what six systems and psychology know about people – and years of our lives. This is work for decades.">Вкладываем знание о человеке из шести систем и психологии – и годы своей жизни. Это дело на десятилетия.</p>
-      <p data-en="We grow organically: when the product truly helps, and together with those who already have their own people and their own work. The measure is people’s answer: are they happier, more whole, closer to themselves?">Идём органично: растём, когда продукт правда помогает, и вместе с теми, у кого уже есть свои люди и своё дело. Мерило – ответ людей: стали ли они счастливее, цельнее, ближе к себе.</p>
-      <p class="goal-end" data-en="Scale is a consequence, not a goal.">Масштаб – следствие, а не цель.</p>
+      <h2 data-en="Live in tune with yourself">Жить в согласии с собой</h2>
+      <p data-en="We want more people to understand their individuality, unfold their qualities, feel a sense of wholeness and find their own ways to flourish.">Мы хотим, чтобы больше людей понимали свою индивидуальность, раскрывали природные качества, чувствовали внутреннюю целостность и находили собственные способы реализации.</p>
+      <p data-en="We explore and create tools that can support each person on this journey.">Мы исследуем и создаём инструменты, которые могут поддерживать человека на этом пути.</p>
+      <p data-en="Through co-creation with partners, we turn knowledge into personal experiences. We assess value through feedback and what changes for each person.">В сотворчестве с партнёрами превращаем знания в персональный опыт. Пользу оцениваем по обратной связи и тому, что меняется для самого человека.</p>
+      <p class="goal-end" data-en="Scale follows the value we create.">Масштаб — следствие создаваемой ценности.</p>
     </header>
 
     <header class="doors-head">
       <div class="kicker" data-en="Join">Присоединиться</div>
-      <h2 id="doors-title" data-en="Three doors into LightCode">Три двери в LightCode</h2>
-      <p data-en="What feels closer to you? Write to me – I’ll reply myself.">Что вам ближе? Напишите – отвечу сам.</p>
+      <h2 id="doors-title" data-en="Creating together">Создаём вместе</h2>
+      <p data-en="Collaboration, research and the development of technologies for individuality.">Сотрудничество, исследования и развитие технологий индивидуальности.</p>
     </header>
 
     <div class="door-grid">
       <article class="door" id="partners" style="--c:#e3612f">
         <i class="glyph" aria-hidden="true"></i>
         <div class="kicker" data-en="For products and communities">Продуктам и сообществам</div>
-        <h3 data-en="Few projects – but the strongest">Немного проектов – но самых сильных</h3>
+        <h3 data-en="Individuality in your product">Индивидуальность в вашем продукте</h3>
         <div class="part">
           <b data-en="Who we are looking for">Кого ищем</b>
           <ul>
-            <li data-en="&lt;strong&gt;Games and apps with a user avatar&lt;/strong&gt; – where the game carries over into real life"><strong>Игры и приложения с аватаром пользователя</strong> – где игра переходит в жизнь</li>
-            <li data-en="&lt;strong&gt;Communities&lt;/strong&gt; that work deeply with people"><strong>Сообщества</strong>, которые глубоко работают с людьми</li>
-            <li data-en="&lt;strong&gt;Research labs&lt;/strong&gt; – how systems about people improve life and help understand a person’s individuality"><strong>Исследовательские лаборатории</strong> – как системы о человеке улучшают жизнь и помогают понять его индивидуальность</li>
+            <li data-en="&lt;strong&gt;Games and apps&lt;/strong&gt; with personal avatars, guides and practices"><strong>Игры и приложения</strong> с персональными аватарами, гидами и практиками</li>
+            <li data-en="&lt;strong&gt;Communities&lt;/strong&gt; creating opportunities for growth and self-discovery"><strong>Сообщества</strong>, создающие возможности для развития и самопознания</li>
+            <li data-en="&lt;strong&gt;Research labs&lt;/strong&gt; exploring individuality and the value of personalisation"><strong>Исследовательские лаборатории</strong>, изучающие индивидуальность и пользу персонализации</li>
           </ul>
         </div>
         <div class="part">
           <b data-en="What you get">Что получаете</b>
           <ul>
-            <li data-en="&lt;strong&gt;Depth, not calculation:&lt;/strong&gt; what every sign means for this particular person – gifts, shadows, calling, stage of the path"><strong>Глубину, а не расчёт:</strong> что каждый знак значит для конкретного человека – дары, тени, призвание, этап пути</li>
-            <li data-en="&lt;strong&gt;Your guide and journal get to know the person&lt;/strong&gt; – the portrait arrives in them ready to use"><strong>Ваш гид и дневник начинают знать человека</strong> – портрет приходит в них готовым</li>
-            <li data-en="Your users and your brand stay yours">Пользователи и бренд остаются вашими</li>
+            <li data-en="&lt;strong&gt;Explainable interpretations:&lt;/strong&gt; qualities, life situations and possible steps with their sources"><strong>Объяснимые интерпретации:</strong> качества, жизненные ситуации и возможные шаги с указанием источников</li>
+            <li data-en="&lt;strong&gt;Personalisation for your use case:&lt;/strong&gt; together we define how the product can respond to a person's needs and experience"><strong>Персонализацию под ваш сценарий:</strong> вместе определяем, как учесть запрос и опыт человека в конкретном продукте</li>
+            <li data-en="Your brand, interface and relationship with your audience stay yours">Ваш бренд, интерфейс и отношения с аудиторией остаются вашими</li>
           </ul>
         </div>
-        <div class="part" hidden>
-          <b data-en="Formats">Форматы</b>
-          <p data-en="Our base is a stake in the product: the core grows together with it. Other formats and offers – by agreement.">Наша база – доля в продукте: ядро растёт вместе с ним. Другие форматы и предложения – по договорённости.</p>
-        </div>
-        <div class="part" hidden>
+        <div class="part">
           <b data-en="How to start">Как начать</b>
-          <p data-en="A 30-minute call → a test key → the portrait on five of your users.">Созвон на 30 минут → тестовый ключ → портрет на ваших пяти пользователях.</p>
+          <p data-en="Let’s discuss your product goal, available data and a small pilot with a clear measure of value.">Обсудим вашу продуктовую задачу, доступные данные и небольшой пилот с понятным критерием пользы.</p>
         </div>
         <a class="btn main" href="https://t.me/arseny_viatkin" target="_blank" rel="noopener" data-en="Discuss a partnership">Обсудить партнёрство</a>
       </article>
@@ -647,26 +665,22 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
       <article class="door" id="investors" style="--c:#c99a12">
         <i class="glyph" aria-hidden="true"></i>
         <div class="kicker" data-en="For investors">Инвесторам</div>
-        <h3 data-en="An individuality layer for wellbeing products">Слой индивидуальности для wellbeing-продуктов</h3>
+        <h3 data-en="Technology for individuality across products">Технология индивидуальности для разных продуктов</h3>
         <div class="part">
           <b data-en="Model">Модель</b>
-          <p data-en="One core → strong integrations → revenue from each. Like Plaid for fintech, but for self-knowledge.">Одно ядро → сильные интеграции → доход с каждой. Как Plaid для финтеха, только для самопознания.</p>
+          <p data-en="We develop an independent core for use across products. Our scaling model is based on repeatable integrations and demand for them.">Развиваем независимое ядро для разных продуктов. Модель масштабирования строим на повторяемых интеграциях и их востребованности.</p>
         </div>
         <div class="part">
           <b data-en="Path">Путь</b>
           <ol class="path">
-            <li data-en="&lt;em&gt;Now&lt;/em&gt;The core is embedded in the first products"><em>Сейчас</em>Ядро встроено в первые продукты</li>
-            <li data-en="&lt;em&gt;Next&lt;/em&gt;A module platform: partners add their own modules on top of the core"><em>Дальше</em>Платформа модулей: партнёры добавляют свои модули поверх ядра</li>
-            <li data-en="&lt;em&gt;Horizon&lt;/em&gt;One portrait across products: a person takes it along to any of them – only with their consent"><em>Горизонт</em>Один портрет на все продукты: человек берёт его с собой в любой из них – только по своему согласию</li>
+            <li data-en="&lt;em&gt;Now&lt;/em&gt;Our own product and an available interpretation service v0"><em>Сейчас</em>Собственный продукт и доступный сервис смыслов v0</li>
+            <li data-en="&lt;em&gt;Next&lt;/em&gt;Partner integration trials and module development"><em>Дальше</em>Проверка партнёрских интеграций и развитие модулей</li>
+            <li data-en="&lt;em&gt;Horizon&lt;/em&gt;A portable personal profile, with the individual's explicit consent"><em>Горизонт</em>Переносимый персональный профиль — с отдельного согласия человека</li>
           </ol>
         </div>
         <div class="part">
           <b data-en="Today">Сегодня</b>
-          <p data-en="The core already runs in the first product. The first partner integration is in November 2026, two more are underway.">Ядро уже работает в первом продукте. Первое партнёрское подключение – ноябрь 2026, ещё два – в работе.</p>
-        </div>
-        <div class="part" hidden>
-          <b data-en="Rounds">Раунды</b>
-          <p data-en="We open a round on achievements or on request.">Раунд открываем по достижениям или по запросу.</p>
+          <p data-en="Calculation and personalisation mechanisms are in use in our own product. An interpretation service for Human Design and Gene Keys is available for pilots. Partner applications are being designed, and an initial test integration has been prepared.">Расчётные и персональные механики используются в собственном продукте. Сервис интерпретаций по Дизайну человека и Генным ключам доступен для пилотов. Партнёрские применения проектируются; подготовлено первое тестовое подключение.</p>
         </div>
         <a class="btn main" href="https://t.me/arseny_viatkin" target="_blank" rel="noopener" data-en="Request materials">Запросить материалы</a>
       </article>
@@ -674,35 +688,36 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
       <article class="door" id="team" style="--c:#6a45d6">
         <i class="glyph" aria-hidden="true"></i>
         <div class="kicker" data-en="For builders">Тем, кто хочет строить</div>
-        <h3 data-en="Three directions, one core">Три направления, одно ядро</h3>
+        <h3 data-en="Explore and create together">Исследовать и создавать вместе</h3>
         <div class="part">
           <b data-en="Where we need people">Где нужны люди</b>
           <ul>
             <li data-en="&lt;strong&gt;Engineering&lt;/strong&gt; – core, modules, integrations"><strong>Разработка</strong> – ядро, модули, интеграции</li>
-            <li data-en="&lt;strong&gt;Lab&lt;/strong&gt; – authors and experts of the systems, psychologists and researchers: we test where the portrait helps people and where it doesn’t"><strong>Лаборатория</strong> – авторы и эксперты систем, психологи и исследователи: проверяем, где портрет помогает людям, а где нет</li>
-            <li data-en="&lt;strong&gt;Partnerships and growth&lt;/strong&gt; – people who find products and platforms for the core and turn agreements into working integrations"><strong>Партнёрства и рост</strong> – те, кто находит для ядра продукты и площадки и доводит договорённости до работающих подключений</li>
+            <li data-en="&lt;strong&gt;Research&lt;/strong&gt; — system experts, psychologists and researchers exploring the value of personalisation"><strong>Исследования</strong> — эксперты систем, психологи и исследователи, проверяющие пользу персонализации</li>
+            <li data-en="&lt;strong&gt;Partnerships&lt;/strong&gt; — product builders and creators bringing knowledge and human needs together in new products"><strong>Партнёрства</strong> — продуктологи и создатели, соединяющие знания и потребности людей в новых продуктах</li>
           </ul>
         </div>
         <div class="part">
           <b data-en="How to start">Как начать</b>
-          <p data-en="Tell me who you are and what you want to build together – I’ll reply myself.">Напишите, кто вы и что хотите строить вместе, – отвечу сам.</p>
+          <p data-en="Tell us about yourself and what you would like to create together.">Расскажите о себе и о том, что хотите создать вместе.</p>
         </div>
         <a class="btn main" href="https://t.me/arseny_viatkin" target="_blank" rel="noopener" data-en="Tell us about yourself">Написать о себе</a>
       </article>
     </div>
 
-    <section class="nots" aria-labelledby="nots-title">
-      <div class="kicker" id="nots-title" data-en="What we don’t do">Чего мы не делаем</div>
-      <ul>
-        <li data-en="We don’t predict fate or decide for people">Не предсказываем судьбу и не решаем за человека</li>
-        <li data-en="We don’t grow screen time for its own sake">Не растим время в приложении ради времени</li>
-        <li data-en="We don’t take users or brands from partners">Не забираем у партнёров пользователей и бренд</li>
-        <li data-en="We don’t share a portrait without the person’s consent">Не передаём портрет без согласия человека</li>
-      </ul>
+    <section class="nots principles" aria-labelledby="nots-title">
+      <div class="kicker" data-en="Principles">Принципы</div>
+      <h2 id="nots-title" data-en="The person comes first">Человек остаётся главным</h2>
+      <div class="principle-grid"><article><h3 data-en="The wholeness of individuality">Целостность индивидуальности</h3><p data-en="Every person is multifaceted. No single system can describe them in full.">Каждый человек многогранен. Ни одна система не способна описать его во всей полноте.</p></article>
+<article><h3 data-en="The value of personal experience">Ценность личного опыта</h3><p data-en="A person's story, psychological traits, values, worldview and life context are the foundation for understanding their individuality.">История, психологические особенности, ценности, мировоззрение и жизненный контекст человека лежат в основе понимания его индивидуальности.</p></article>
+<article><h3 data-en="Freedom of choice">Свобода воли</h3><p data-en="Each person chooses their own path. Self-knowledge opens new possibilities. People can accept, refine or reject any interpretation about themselves.">Человек сам выбирает свой путь. Знания о себе помогают открывать новые возможности. Любую интерпретацию он может принять, уточнить или отвергнуть.</p></article>
+<article><h3 data-en="Research integrity">Исследовательская честность</h3><p data-en="We distinguish psychological knowledge, symbolic interpretations and research hypotheses. Symbolic systems are not substitutes for professional psychological or medical assessment.">Мы различаем психологические знания, символические интерпретации и исследовательские гипотезы. Символические системы не заменяют профессиональную психологическую или медицинскую оценку.</p></article>
+<article><h3 data-en="Respect for personal data">Уважение к личным данным</h3><p data-en="Each person decides what they are willing to share. Moving a personal profile between products requires separate consent.">Человек определяет, чем готов делиться. Перенос персонального профиля между продуктами требует отдельного согласия.</p></article>
+<article><h3 data-en="Value for people">Польза для человека</h3><p data-en="At the heart of everything we create is the person: their sense of well-being, harmonious growth, freedom of creative self-expression and sense of fulfilment.">В центре всего, что мы создаём, — Человек, его ощущение благополучия, гармоничное развитие, свобода творческого самовыражения и чувство реализованности.</p></article></div>
     </section>
 
     <footer class="doors-end">
-      <p class="final" data-en="We don’t tell you who to be. We help you see who you are – and create your life from it.">Мы не даём ответ, кем быть. Мы помогаем увидеть, кто ты есть, – и создавать свою жизнь из этого.</p>
+      <p class="final" data-en="Everyone has their own light, and their own way to let it shine.">У каждого свой свет. И свой способ его раскрыть.</p>
       <div class="foot"><span data-en="LightCode Mind · individuality core">LightCode Mind · ядро индивидуальности</span><a href="https://t.me/arseny_viatkin" target="_blank" rel="noopener">t.me/arseny_viatkin</a></div>
     </footer>
   </div>
@@ -984,14 +999,14 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
       NM ? tx(`Аркан имени ${NM.arc} · ${arcName(NM.arc)}`, `Arcana of the name ${NM.arc} · ${arcName(NM.arc)}`) : tx('нужно имя', 'needs a name'),
       tx(`Число пути ${R.lp}`, `Life path ${R.lp}`),
       tx(`Аркан личности ${R.arc} · ${arcName(R.arc)}`, `Personality arcana ${R.arc} · ${arcName(R.arc)}`),
-      C ? tx(`Дело жизни ${C.keys[0].gate}.${C.keys[0].line} · ${keyName(C.keys[0].gate)}`, `Life’s Work ${C.keys[0].gate}.${C.keys[0].line} · ${keyName(C.keys[0].gate)}`) : wait,
+      C ? tx(`Дело ${C.keys[0].gate}.${C.keys[0].line} · ${keyName(C.keys[0].gate)}`, `Purpose in action ${C.keys[0].gate}.${C.keys[0].line} · ${keyName(C.keys[0].gate)}`) : wait,
       C ? tx(`${C.type} · профиль ${C.profile}`, `${TYPE_EN[C.type]} · profile ${C.profile}`) : wait,
       tx('слой в разработке', 'in development'),
     ];
     lastRows = rows;
     document.getElementById('readout').innerHTML = SYS.map((s, i) =>
       `<li class="go ${LOCKED[i] ? 'lock' : ''}" data-sys="${i}" tabindex="0" role="link" style="--c:rgb(${s.c.join(',')})"><b>${sysName(i)}</b><span>${esc(rows[i])}</span></li>`).join('')
-      + `<li class="go lock wide" data-sys="6" tabindex="0" role="link" style="--c:rgb(240,236,255)"><b>${tx('Психология и контекст', 'Psychology and context')}</b><span>${tx('седьмой слой – собирается в диалоге в продукте', 'the seventh layer – built through dialogue in the product')}</span></li>`;
+      + `<li class="go lock wide" data-sys="6" tabindex="0" role="link" style="--c:rgb(240,236,255)"><b>${tx('Психология и контекст', 'Psychology and context')}</b><span>${tx('основа профиля · в диалоге с человеком', 'the foundation of the profile · through dialogue')}</span></li>`;
     document.getElementById('code-note').textContent = codeNote();
     if (ptOpen) { fillPortrait(); if (AV) AV.setModel(avatarModel()); }
   }
@@ -1106,16 +1121,16 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
     });
     g.fillStyle = 'rgba(240,236,255,.45)'; g.beginPath(); g.arc(110, y - 10, 9, 0, TAU); g.fill();
     g.fillStyle = 'rgba(246,243,255,.25)'; g.font = '500 22px "IBM Plex Mono", Menlo, monospace';
-    g.fillText(tx('ПСИХОЛОГИЯ И КОНТЕКСТ', 'PSYCHOLOGY AND CONTEXT'), 140, y - 2);
+    g.fillText(tx('ЧЕЛОВЕК · КОНТЕКСТ', 'THE PERSON · CONTEXT'), 140, y - 2);
     g.fillStyle = 'rgba(246,243,255,.45)'; g.font = '400 30px "Golos Text", Arial, sans-serif';
-    g.fillText(tx('седьмой слой – в диалоге в продукте', 'seventh layer – in dialogue in the product'), 140, y + 40);
+    g.fillText(tx('личный контекст · в диалоге', 'personal context · through dialogue'), 140, y + 40);
     g.textAlign = 'center';
     g.fillStyle = '#f6f3ff'; g.font = '500 34px "Unbounded", "Helvetica Neue", Arial, sans-serif';
     g.fillText('LightCode Mind', cx, 1760);
     g.fillStyle = 'rgba(246,243,255,.55)'; g.font = '400 22px "IBM Plex Mono", Menlo, monospace';
-    g.fillText(tx('человек больше своего профиля', 'a person is more than their profile'), cx, 1802);
+    g.fillText(tx('индивидуальность — в основе развития', 'individuality is at the heart of growth'), cx, 1802);
     g.fillStyle = '#f6f3ff'; g.font = '500 28px "IBM Plex Mono", Menlo, monospace';
-    g.fillText(tx('собрать свой код → t.me/arseny_viatkin', 'assemble your code → t.me/arseny_viatkin'), cx, 1860);
+    g.fillText(tx('световой код · демонстрация', 'light code · demo'), cx, 1860);
     // Blob URL instead of a 2 MB data: string – some browsers fail to decode the long data URL
     return new Promise(res => c.toBlob(b => res(b ? URL.createObjectURL(b) : c.toDataURL('image/png')), 'image/png'));
   }
@@ -1178,7 +1193,7 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
     solar: ['Солнечное сплетение', 'Solar plexus', 'эмоции', 'emotions', [.5, .82, .12]], sacral: ['Сакральный', 'Sacral', 'жизненная сила', 'life force', [0, .56, .22]],
     root: ['Корневой', 'Root', 'давление и драйв', 'pressure and drive', [0, .08, .16]],
   };
-  const SPH = [['Дело жизни', 'Life’s Work'], ['Эволюция', 'Evolution'], ['Сияние', 'Radiance'], ['Цель', 'Purpose']];
+  const SPH = [['Дело', 'Purpose in action'], ['Урок', 'Lesson'], ['Живость', 'Vitality'], ['Наполнение', 'Fulfilment']];
   const needTime = () => tx('Добавьте время и город рождения – этот слой считается по положению планет.', 'Add birth time and city – this layer is calculated from the planets.');
 
   function sections() {
@@ -1193,7 +1208,7 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
     const p = DATA ? DATA.path[R.lp][L] : ['', ''], py = PYEAR[L][R.pyear];
     out.push({ rows: [
       { id: 'lp', k: tx('Число пути', 'Life path'), v: `${R.lp} · ${p[0]}`, t: cap(p[1]) },
-      { id: 'bd', k: tx('Число дня рождения', 'Birthday number'), v: kw(R.bday), t: tx('Врождённый талант – то, что даётся легко.', 'An inborn talent – what comes easily.') },
+      { id: 'bd', k: tx('Число дня рождения', 'Birthday number'), v: kw(R.bday), t: tx('Символическая тема для размышления о сильных сторонах.', 'A symbolic theme for reflecting on strengths.') },
       { id: 'py', k: tx(`Личный год ${R.now}`, `Personal year ${R.now}`), v: `${R.pyear} · ${py[0]}`, t: py[1] },
       NM ? { id: 'lp', k: tx('Число имени', 'Number of the name'), v: kw(NM.num), t: tx('Как имя звучит для мира.', 'How the name sounds to the world.') } : null,
     ].filter(Boolean) });
@@ -1224,8 +1239,8 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
     let lead;
     if (C && DATA) {
       const k = C.keys[0], d = DATA.keys[k.gate][L];
-      lead = tx(`${C.type} с профилем ${C.profile}. Решения – ${AUTH_HOW[C.auth][0]}. Дело жизни – «${d[0]}»: ${low(d[2])}`,
-        `${TYPE_EN[C.type]} with a ${C.profile} profile. Decisions – ${AUTH_HOW[C.auth][1]}. Life’s Work – “${d[0]}”: ${low(d[2])}`);
+      lead = tx(`${C.type} с профилем ${C.profile}. Подсказка для решений — ${AUTH_HOW[C.auth][0]}. По Генным ключам, Дело – «${d[0]}»: ${low(d[2])}`,
+        `${TYPE_EN[C.type]} with a ${C.profile} profile. Decision-making suggestion — ${AUTH_HOW[C.auth][1]}. In Gene Keys, purpose in action – “${d[0]}”: ${low(d[2])}`);
     } else {
       const a = DATA ? DATA.arc[M.D][L] : [arcName(M.D), ''];
       lead = `${a[0]} – ${a[1]}. ` + tx('Время и город рождения откроют ещё два слоя.', 'Birth time and city will open two more layers.');
@@ -1240,7 +1255,7 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
         ${sec.need ? `<p class="pt-need">${esc(sec.need)}</p>` : ''}
       </section>`;
     }).join('') + `<section class="pt-sys lock" style="--c:rgb(240,236,255)"><div class="pt-sh"><button class="pt-name" type="button" disabled>${tx('Психология и контекст', 'Psychology and context')}</button><button class="pt-info" type="button" data-info="6">${tx('о слое', 'about')}</button></div>
-      <p class="pt-need">${tx('Седьмой слой собирается в диалоге в продукте: что сейчас важно, где человек застрял и что ему помогает.', 'The seventh layer is built through dialogue in the product: what matters now, where a person is stuck and what helps.')}</p></section>`;
+      <p class="pt-need">${tx('Основа персонального профиля — собственные слова, психологические особенности и жизненный опыт человека. В этой демонстрации они не собираются.', 'A personal profile is founded on the person’s own words, psychological traits and life experience. These are not collected in this demo.')}</p></section>`;
     ptEl.querySelectorAll('.pt-seg button').forEach(b => b.classList.toggle('on', b.dataset.sex === SEX));
     hideTip();
   }
@@ -1339,7 +1354,6 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
   addEventListener('keydown', e => { if (e.key === 'Escape' && ptOpen && sysIdx < 0 && share.hidden) closePortrait(false); }, true);
   $('pt-close').addEventListener('click', () => closePortrait(false));
   $('pt-replay').addEventListener('click', () => { if (AV) { hideTip(); AV.play(); ptStage.classList.remove('ready'); setTimeout(() => { if (ptOpen) ptStage.classList.add('ready'); }, reduce ? 0 : 5600); } });
-  $('open-avatar').addEventListener('click', () => openPortrait(true));
   ptEl.querySelector('.pt-seg').addEventListener('click', e => {
     const b = e.target.closest('[data-sex]'); if (!b) return;
     SEX = b.dataset.sex; try { localStorage.setItem('lc-sex', SEX); } catch (er) {}
@@ -1353,19 +1367,19 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
   const PSY_C = [240, 236, 255];
   const INFO = [
     { ru: { lead: 'Имя как код: каждая буква – число, а слова с равной суммой связаны по смыслу.', o: 'Гематрия, греческая изопсефия и арабский абджад – тысячелетние традиции счёта букв.', s: 'Что несёт имя человека и какие слова звучат с ним в резонанс.', t: 'Число имени и слова-резонансы – личный словарь человека.' },
-      en: { lead: 'The name as a code: every letter is a number, and words with equal sums are linked in meaning.', o: 'Hebrew gematria, Greek isopsephy and Arabic abjad – millennia-old traditions of counting letters.', s: 'What a person\u2019s name carries and which words resonate with it.', t: 'The number of the name and its resonant words – a personal vocabulary.' } },
+      en: { lead: 'The name as a code: every letter is a number, and words with equal sums may be associated within this tradition.', o: 'Hebrew gematria, Greek isopsephy and Arabic abjad – millennia-old traditions of counting letters.', s: 'What a person\u2019s name carries and which words resonate with it.', t: 'The number of the name and its resonant words – a personal vocabulary.' } },
     { ru: { lead: 'Числа из даты рождения и имени – язык, в котором у каждой цифры свой смысл.', o: 'Пифагорейская школа, VI век до н. э., и каббалистическая традиция.', s: 'Главный мотив жизни – число пути, сильные стороны и уроки.', t: 'Число пути и ключевые числа даты – короткий и понятный вход в портрет.' },
       en: { lead: 'Numbers drawn from the birth date and name – a language where every digit carries its own meaning.', o: 'The Pythagorean school, 6th century BC, and the Kabbalistic tradition.', s: 'The main motif of a life – the life path number, strengths and lessons.', t: 'The life path and key numbers of the date – a short, clear way into the portrait.' } },
     { ru: { lead: 'Дата рождения раскладывается на 22 аркана и собирается в октаграмму – схему энергий личности.', o: 'Современный метод на основе 22 старших арканов Таро, 2000-е годы.', s: 'Таланты, кармические задачи, отношения и деньги – в образах арканов.', t: 'Аркан личности и узлы матрицы – язык образов, который легко читать.' },
       en: { lead: 'The birth date unfolds into 22 arcana and assembles into an octagram – a map of personal energies.', o: 'A modern method built on the 22 major arcana of the Tarot, 2000s.', s: 'Talents, karmic tasks, relationships and money – told through the arcana.', t: 'The personality arcana and matrix nodes – a language of images that is easy to read.' } },
-    { ru: { lead: '64 ключа, у каждого три уровня: тень, дар и сиддхи. Это путь от страха к дару.', o: 'Ричард Радд, 2009. Опирается на И-цзин и дизайн человека.', s: 'Призвание, путь развития и то, как тень превращается в дар.', t: 'Ключи призвания и развития – язык роста, а не ярлыков.' },
-      en: { lead: '64 keys, each with three levels: shadow, gift and siddhi. A path from fear to gift.', o: 'Richard Rudd, 2009. Built on the I Ching and Human Design.', s: 'Calling, the path of growth, and how a shadow turns into a gift.', t: 'The Life’s Work and Evolution keys – a language of growth rather than labels.' } },
+    { ru: { lead: '64 ключа, у каждого три уровня: тень, дар и вершина. Это путь от страха к дару.', o: 'Ричард Радд, 2009. Опирается на И-цзин и дизайн человека.', s: 'Призвание, путь развития и то, как тень превращается в дар.', t: 'Ключи призвания и развития – язык роста, а не ярлыков.' },
+      en: { lead: '64 keys, each with three levels: shadow, gift and higher expression. A path from fear to gift.', o: 'Richard Rudd, 2009. Built on the I Ching and Human Design.', s: 'Calling, the path of growth, and how a shadow turns into a gift.', t: 'The Purpose in action and Evolution keys – a language of growth rather than labels.' } },
     { ru: { lead: 'Бодиграф из 9 центров и 64 ворот, рассчитанный по планетам в момент рождения и примерно за 88 дней до него.', o: 'Ра Уру Ху, 1987. Синтез астрологии, И-цзин, каббалы и системы чакр.', s: 'Тип, стратегию и авторитет – как человеку принимать решения и тратить энергию.', t: 'Тип, профиль и авторитет – практичные подсказки для решений.' },
       en: { lead: 'A bodygraph of 9 centres and 64 gates, calculated from the planets at birth and about 88 days before it.', o: 'Ra Uru Hu, 1987. A synthesis of astrology, the I Ching, Kabbalah and the chakra system.', s: 'Type, strategy and authority – how a person makes decisions and spends energy.', t: 'Type, profile and authority – practical cues for decisions.' } },
     { ru: { lead: 'Язык знаков: архетипические образы, сакральная геометрия и общий словарь символов всех систем.', o: 'Каббала, герметизм, юнгианская психология.', s: 'Символы, которые откликаются человеку, и что они значат для него сейчас.', t: 'Символический слой портрета. Сейчас в разработке.' },
       en: { lead: 'A language of signs: archetypal images, sacred geometry and a shared vocabulary of symbols across all systems.', o: 'Kabbalah, Hermeticism, Jungian psychology.', s: 'The symbols that resonate with a person and what they mean for them now.', t: 'The symbolic layer of the portrait. In development for now.' } },
-    { ru: { name: 'Психология и контекст', lead: 'Седьмой слой: научные модели личности и контекст жизни человека здесь и сейчас.', o: 'Типологии, архетипы Юнга, работа с тенью и то, что человек рассказывает в диалоге.', s: 'Этап пути: что сейчас важно, где человек застрял и что ему помогает.', t: 'Сверяет древние системы с реальностью и делает портрет живым.' },
-      en: { name: 'Psychology and context', lead: 'The seventh layer: scientific models of personality and the context of a life here and now.', o: 'Typologies, Jungian archetypes, shadow work and what a person shares in dialogue.', s: 'The stage of the path: what matters now, where a person is stuck and what helps.', t: 'Checks the ancient systems against reality and keeps the portrait alive.' } },
+    { ru: { name: 'Психология и контекст', lead: 'Основа профиля: психологические подходы, собственные слова и жизненный контекст человека.', o: 'Типологии, архетипы Юнга, работа с тенью и то, что человек рассказывает в диалоге.', s: 'Этап пути: что сейчас важно, где человек застрял и что ему помогает.', t: 'Слова и опыт человека имеют приоритет над расчётными интерпретациями.' },
+      en: { name: 'Psychology and context', lead: 'The foundation of the profile: psychological approaches, self-description and the person’s life context.', o: 'Typologies, Jungian archetypes, shadow work and what a person shares in dialogue.', s: 'The stage of the path: what matters now, where a person is stuck and what helps.', t: 'A person’s own words and experience take priority over calculated interpretations.' } },
   ];
   const HOW = [
     { ru: 'Буквы имени переводятся в числа по гематрии, а слова с той же суммой становятся личными словами-резонансами.', en: 'The letters of the name become numbers through gematria, and words with the same sum become personal resonant words.' },
@@ -1384,14 +1398,92 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
   const sysEl = document.getElementById('sys'), sysCv = document.getElementById('sys-cv'), sctx = sysCv.getContext('2d');
 
   const NEW = [
-    { q: 'Что несёт имя, которым человека зовут каждый день.', p: 'Имя – единственное в портрете, что человек выбирает сам. Гид учитывает, каким именем человек себя называет.', n: 'Характер целиком. Имя – один штрих, без даты рождения он мало что говорит.', o: 'Гематрия, греческая изопсефия, арабский абджад. Буквы имени переводятся в числа, сумма сводится к одному из 22 арканов.', en: { q: 'What the name carries that a person is called by every day.', p: 'The name is the only thing in the portrait that a person chooses themselves. The guide takes into account which name the person calls themselves by.', n: 'The character as a whole. The name is one stroke; without the birth date it says little.', o: 'Gematria, Greek isopsephy, Arabic abjad. The letters of the name become numbers, and the sum is reduced to one of the 22 arcana.' } },
-    { q: 'Какой главный мотив у жизни человека и какой у него сейчас год.', p: 'Самый короткий вход: нужна только дата. Продукт с первого экрана говорит с человеком о его теме, а личный год задаёт тон на двенадцать месяцев.', n: 'Как принимать решения и на что тратить силы – для этого нужны время и место рождения.', o: 'Пифагорейская школа, VI век до н. э. Цифры даты складываются до одной; 11, 22 и 33 не сворачиваются.', en: { q: 'What the main motif of a person’s life is, and what year they are in now.', p: 'The shortest way in: only the date is needed. From the very first screen the product talks to the person about their theme, and the personal year sets the tone for twelve months.', n: 'How to make decisions and where to spend energy – that takes the time and place of birth.', o: 'The Pythagorean school, 6th century BC. The digits of the date are added up to one; 11, 22 and 33 stay as they are.' } },
-    { q: 'Какие энергии в человеке главные: что в центре, в чём дар и чему он учится.', p: 'Язык образов: «в центре у вас Императрица» понятнее цифры. По арканам гид подбирает темы, а совместимость сравнивает центры двух людей.', n: 'События и сроки. Метод молодой, сложился в 2000-е годы.', o: 'День, месяц и год рождения сводятся к числам от 1 до 22 и расставляются по точкам матрицы. В основе – 22 старших аркана Таро.', en: { q: 'Which energies in a person are the main ones: what is at the centre, where the gift is and what they are learning.', p: 'A language of images: “the Empress is at your centre” is clearer than a number. The guide picks themes by the arcana, and compatibility compares the centres of two people.', n: 'Events and timing. The method is young, formed in the 2000s.', o: 'The day, month and year of birth are reduced to numbers from 1 to 22 and placed on the points of the matrix. At its base are the 22 major arcana of the Tarot.' } },
-    { q: 'В чём призвание человека и какая его тень превращается в дар.', p: 'Язык роста: вместо ярлыка «вы такой» – пара «тень и дар». На ней держится дневник: человек замечает тень в своём дне и видит, во что она переходит.', n: 'Что и когда произойдёт. Ключ описывает качество, а не событие.', o: 'Ричард Радд, 2009; основа – И-цзин. Четыре ключа берутся по положению Солнца и Земли при рождении и когда Солнце было на 88° раньше.', en: { q: 'What a person’s calling is and which of their shadows turns into a gift.', p: 'A language of growth: instead of the label “you are like this” – the pair “shadow and gift”. The diary stands on it: a person notices the shadow in their day and sees what it turns into.', n: 'What will happen and when. A key describes a quality, not an event.', o: 'Richard Rudd, 2009; based on the I Ching. The four keys are taken by the positions of the Sun and Earth at birth and when the Sun stood 88° earlier.' } },
-    { q: 'Как человеку принимать решения и на что тратить силы.', p: 'Самые практичные подсказки. Гид меняет манеру разговора под тип: одному задаёт вопросы на «да» или «нет», другому не советует без запроса.', n: 'Что именно выбрать. Система говорит только о способе, которым человек выбирает точнее.', o: 'Ра Уру Ху, 1987: астрология, И-цзин, каббала, чакры. 13 небесных тел в двух моментах дают 26 активаций, из них складываются каналы и центры.', en: { q: 'How a person should make decisions and where to spend their energy.', p: 'The most practical hints. The guide changes its manner of talking to match the type: with one it asks yes-or-no questions, to another it gives no advice unless asked.', n: 'What exactly to choose. The system speaks only about the way a person chooses, and it does so more precisely.', o: 'Ra Uru Hu, 1987: astrology, the I Ching, Kabbalah, chakras. 13 celestial bodies at two moments give 26 activations, and the channels and centres are formed from them.' } },
-    { dev: 1, q: 'Какие символы связаны с картой человека и что они для него значат.', o: 'Опора – каббала, герметизм, юнгианская психология.', en: { dev: 1, q: 'Which symbols are tied to a person’s chart and what they mean for them.', o: 'The foundation – Kabbalah, Hermeticism, Jungian psychology.' } },
-    { q: 'Что с человеком происходит сейчас – то, чего нет в дате рождения.', p: 'Сверяет расчёт с жизнью. Если человек говорит о себе иначе, чем карта, продукт верит человеку.', n: 'Не считается по дате и не показывается на сайте: слой собирается только в разговоре внутри продукта.', o: 'Короткие опросы и диалог с гидом. Модель уточняется с каждым ответом.', en: { q: 'What is happening with the person right now – what the birth date does not hold.', p: 'Checks the calculation against life. If a person speaks about themselves differently from the chart, the product believes the person.', n: 'It is not calculated from the date and is not shown on the site: the layer is built only in conversation inside the product.', o: 'Short questionnaires and a dialogue with the guide. The model sharpens with every answer.' } },
-  ];
+  {
+    "q": "Что можно исследовать через символику имени?",
+    "p": "В демо рассчитывается аркан имени; в продукте имя может помочь выбрать предпочитаемое человеком обращение.",
+    "n": "По имени нельзя надёжно установить характер.",
+    "o": "Традиции счёта букв: гематрия, изопсефия, абджад. Сумма букв сводится к одному из 22 арканов.",
+    "en": {
+      "q": "What can the symbolism of a name invite us to explore?",
+      "p": "This demo calculates a name arcana; a product can use a person's preferred name.",
+      "n": "A name cannot reliably establish character.",
+      "o": "Letter-number traditions include gematria, isopsephy and abjad. The sum is reduced to one of 22 arcana."
+    }
+  },
+  {
+    "q": "Какие темы для самонаблюдения предлагает символика чисел?",
+    "p": "Числа могут служить отправной точкой для вопросов о привычках, стремлениях и жизненных ситуациях.",
+    "n": "Числа не устанавливают характер, судьбу или сроки событий.",
+    "o": "Разные нумерологические традиции. Здесь используется сложение цифр даты и имени.",
+    "en": {
+      "q": "What themes for reflection does number symbolism suggest?",
+      "p": "Numbers can serve as starting points for questions about habits, goals and life situations.",
+      "n": "Numbers do not establish personality, destiny or event timing.",
+      "o": "Different numerological traditions exist. This demo uses sums of digits and letters."
+    }
+  },
+  {
+    "q": "Какие качества можно осмыслить через образы арканов?",
+    "p": "Образы могут стать поводом для разговора о сильных сторонах, отношениях и способах проявления качеств.",
+    "n": "Арканы не предсказывают события и не определяют личность.",
+    "o": "Современный метод на основе 22 старших арканов Таро. Дата рождения используется для расчёта позиций матрицы.",
+    "en": {
+      "q": "What qualities can be explored through arcana imagery?",
+      "p": "Images can prompt reflection on strengths, relationships and ways qualities are expressed.",
+      "n": "Arcana do not predict events or define personality.",
+      "o": "A modern method based on the 22 major arcana of Tarot. Birth date is used to calculate matrix positions."
+    }
+  },
+  {
+    "q": "Как исследовать разные проявления одного качества?",
+    "p": "Предлагаем наблюдения о качествах и возможностях их развития. Человек сопоставляет их со своим опытом.",
+    "n": "Ключи не определяют призвание, зрелость или будущие события.",
+    "o": "Авторская система Ричарда Радда на основе И-цзин и Дизайна человека. В демо четыре позиции рассчитываются по Солнцу и Земле.",
+    "en": {
+      "q": "How might we explore different expressions of a quality?",
+      "p": "We offer observations about qualities and possible directions for growth. Each person compares them with their experience.",
+      "n": "Keys do not establish vocation, maturity or future events.",
+      "o": "A system by Richard Rudd drawing on the I Ching and Human Design. Four positions in the demo are calculated from the Sun and Earth."
+    }
+  },
+  {
+    "q": "Какие способы принятия решений и взаимодействия можно исследовать?",
+    "p": "Тип и другие позиции могут подсказать вопросы для самонаблюдения. Предпочтения самого человека имеют приоритет.",
+    "n": "Карта не устанавливает, как человек обязан принимать решения или распределять силы.",
+    "o": "Современная система Ра Уру Ху, 1987. Позиции рассчитываются по положениям небесных тел.",
+    "en": {
+      "q": "What approaches to decisions and interaction might a person explore?",
+      "p": "The type and other positions can suggest questions for reflection. The person's preferences take priority.",
+      "n": "A chart does not determine how a person must make decisions or spend their energy.",
+      "o": "A modern system developed by Ra Uru Hu in 1987. Positions are calculated from celestial positions."
+    }
+  },
+  {
+    "dev": 1,
+    "q": "Какие символы человек замечает и какие смыслы сам им придаёт?",
+    "p": "",
+    "n": "",
+    "o": "Исследуем традиции символизма и связи между образами. Этот слой пока в разработке.",
+    "en": {
+      "q": "What symbols does a person notice, and what meanings do they give them?",
+      "p": "",
+      "n": "",
+      "o": "We explore symbolic traditions and relationships between images. This layer is in development."
+    }
+  },
+  {
+    "q": "Что важно самому человеку и что он замечает в своей жизни?",
+    "p": "Слова, психологические особенности, цели и личный опыт — основа понимания индивидуальности. При расхождении с расчётом приоритет у человека.",
+    "n": "Контекст не выводится из даты рождения и не собирается в демо.",
+    "o": "Самоописание, диалог, дневник и подходящие психологические опросники; их результаты имеют разные основания и ограничения.",
+    "en": {
+      "q": "What matters to the person, and what do they notice in their life?",
+      "p": "Their own words, psychological traits, goals and experience are the foundation of understanding individuality. When interpretations conflict with experience, the person takes priority.",
+      "n": "This context is not derived from birth data or collected in the demo.",
+      "o": "Self-description, dialogue, journaling and suitable psychological questionnaires; each has its own basis and limitations."
+    }
+  }
+];
   // ---- полная матрица: формулы и подписи точек – из движка продукта ----
   function fullMatrix() {
     const a = arcOf, { A, B, V, G, D } = CODE.R.M, E = a(A + B), Zh = a(B + V), Z = a(V + G), I = a(G + A), F0 = a(E + Zh + Z + I);
@@ -1539,7 +1631,7 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
   function fillSys(i) {
     const inf = INFO[i][LANG], c = sysColor(i), N = NEW[i];
     sysEl.style.setProperty('--c', `rgb(${c.join(',')})`);
-    document.getElementById('sys-k').innerHTML = (i < 6 ? tx(`Система ${i + 1} из 6`, `System ${i + 1} of 6`) : tx('Седьмой слой', 'The seventh layer')) + (N.dev ? `<span class="sys-dev">${tx('в разработке', 'in development')}</span>` : '');
+    document.getElementById('sys-k').innerHTML = (i < 6 ? tx('Система самопознания', 'Self-discovery system') : tx('Основа профиля', 'The foundation of the profile')) + (N.dev ? `<span class="sys-dev">${tx('в разработке', 'in development')}</span>` : '');
     document.getElementById('sys-h').textContent = sysTitle(i);
     document.getElementById('sys-lead').textContent = tx(N.q, N.en.q);
     const mine = lastCode && lastCode[3];
@@ -1608,8 +1700,7 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
 
   // Entry points: chips under «Спектр», readout rows, labels on the rays
   function renderChips() {
-    document.getElementById('chips').innerHTML = SYS.map((s, i) => `<button class="chip" type="button" data-sys="${i}" style="--c:rgb(${s.c.join(',')})">${sysName(i)}</button>`).join('')
-      + `<button class="chip" type="button" data-sys="6" style="--c:rgb(240,236,255)">${tx('Психология и контекст', 'Psychology and context')}</button>`;
+    document.getElementById('chips').innerHTML = `<button class="chip foundation" type="button" data-sys="6" style="--c:rgb(240,236,255)">${tx('Человек · психология и контекст', 'The person · psychology and context')}</button>` + SYS.map((s, i) => `<button class="chip" type="button" data-sys="${i}" style="--c:rgb(${s.c.join(',')})">${sysName(i)}</button>`).join('');
   }
   renderChips();
   document.getElementById('chips').addEventListener('click', e => { const b = e.target.closest('[data-sys]'); if (b) openSys(+b.dataset.sys, true); });
@@ -1846,11 +1937,6 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
     if (sysIdx >= 0) fillSys(sysIdx);
     try { localStorage.setItem('lc-lang', l); } catch (e) {}
   }
-  // «Хочу полный портрет» opens Telegram with a ready message; no birth data goes into the link
-  ['want-full', 'want-full-2'].forEach(id => document.getElementById(id).addEventListener('click', e => {
-    const msg = tx('Хочу полный портрет LightCode', 'I want the full LightCode portrait');
-    e.currentTarget.href = 'https://t.me/arseny_viatkin?text=' + encodeURIComponent(msg);
-  }));
   document.getElementById('lang').addEventListener('click', () => {
     const l = LANG === 'en' ? 'ru' : 'en';
     applyLang(l);
@@ -1896,7 +1982,7 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
   // Point on band i at parameter t ∈ [0,1], morphing from a ray (m=0) to a ring (m=1).
   function bandPoint(i, t, grow, m, time) {
     const spread = G.narrow ? .95 : .34, base = G.narrow ? .55 : .16;
-    // i = 6 is the seventh layer: a ray just above red that curls into the inner ring
+    // i = 6 is the foundation of the profile: a ray just above red that curls into the inner ring
     const ang = i === 6 ? base - spread / 2 - (G.narrow ? .16 : .075) : base + (i / (SYS.length - 1) - .5) * spread;
     const len = t * G.L * grow;
     const bend = Math.sin(t * Math.PI) * 0; // straight rays
@@ -2270,8 +2356,8 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
       ctx.beginPath(); ctx.arc(RC.x, RC.y, G.R0 * .9 * RS, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Seventh layer: psychology and life context. A pearl ray with ruler ticks that curls into the inner ring last
-    const psy = ease(clamp(morph * 1.6 - .6));
+    // Human context: the luminous inner foundation forms first.
+    const psy = ease(clamp(morph * 2.2));
     if (psy > .97 && !psyRang) { psyRang = true; bell(1046.5, 0, .07); } else if (psy < .5) psyRang = false;
     if (fanIn > 0) {
       const pc = mix([244, 240, 255], [70, 58, 110], dawn);
@@ -2287,18 +2373,11 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
           ctx.beginPath(); ctx.moveTo(pp[j][0], pp[j][1]); ctx.lineTo(pp[j + 1][0], pp[j + 1][1]); ctx.stroke();
         }
       }
-      // ruler ticks along the ray, a scale once it is a ring
-      ctx.globalCompositeOperation = 'source-over'; ctx.lineWidth = 1;
-      for (let j = 2; j < NP; j += 2) {
-        const q = pp[j + 1], o = pp[j - 1], dx = q[0] - o[0], dy = q[1] - o[1], l = Math.hypot(dx, dy) || 1;
-        const nx = -dy / l, ny = dx / l, len = (j % 12 === 0 ? 7 : 3) * (psy > .5 ? RS : 1) + 1;
-        ctx.strokeStyle = rgba(pc, (j % 12 === 0 ? .9 : .45) * fadeAt(j));
-        ctx.beginPath(); ctx.moveTo(pp[j][0], pp[j][1]); ctx.lineTo(pp[j][0] + nx * len, pp[j][1] + ny * len); ctx.stroke();
-      }
+      // A quiet inner glow instead of a measurement scale.
       // label on the ray, clickable like the others
       if (labelsA > 0 && fanIn > .9) {
         const li = clamp(labelsA * 1.6 - .1);
-        const txt = tx('ПСИХОЛОГИЯ И КОНТЕКСТ', 'PSYCHOLOGY AND CONTEXT');
+        const txt = tx('ЧЕЛОВЕК · КОНТЕКСТ', 'THE PERSON · CONTEXT');
         ctx.font = `500 ${G.narrow ? 10 : 11.5}px "IBM Plex Mono", Menlo, monospace`;
         const tw = ctx.measureText(txt).width;
         const [ax, ay] = bandPoint(6, 0, fanIn, psy, T), [bx, by] = bandPoint(6, 1, fanIn, psy, T);
