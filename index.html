@@ -534,7 +534,7 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
   <section class="block" data-from=".17" data-to=".44">
     <div class="kicker" data-en="Spectrum">Спектр</div>
     <h2 data-en="The many facets of individuality">Многогранность индивидуальности</h2>
-    <p data-en="Symbolic traditions, modern systems of self-discovery and psychological approaches offer different perspectives on individuality. At the centre is the person: their story, experience and understanding of themselves.">Символические традиции, современные системы самопознания и психологические подходы предлагают разные взгляды на индивидуальность. В основе – Человек, его история, опыт и понимание себя.</p>
+    <p data-en="We explore individuality through different systems of self-discovery, psychology and personal experience. Each offers a different perspective. At the centre are the person, their own understanding of themselves and their choices.">Мы исследуем индивидуальность человека через разные системы самопознания, психологию и личный опыт. Каждая открывает свой ракурс. В центре – Человек, его понимание себя и свобода выбора.</p>
     <div class="chips" id="chips"></div>
   </section>
 
@@ -547,14 +547,12 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
   <section class="block code" data-from=".76" data-to=".9">
     <div class="kicker" data-en="Technology demo">Демонстрация технологии</div>
     <h2 data-en="Assemble your light code">Соберите свой световой код</h2>
-    <p class="demo-intro" data-en="One of the core’s mechanisms: a visual example based on birth data. Psychology and personal context are not included in this calculation.">Одна из механик ядра: визуальный пример по данным рождения. Психология и личный контекст в этот расчёт не входят.</p>
+    <p class="demo-intro" data-en="A visual demo: birth data are used to illustrate the Destiny Matrix, Human Design and Gene Keys. Western astrology and Jyotish are being developed; psychology and personal context are explored in dialogue.">Визуальный пример по данным рождения: Матрица судьбы, Дизайн человека и Генные ключи. Западная астрология и Джйотиш в разработке; психология и личный контекст раскрываются в диалоге.</p>
     <form class="birth" id="birth-form" novalidate>
       <label class="sr" for="birth" data-en="Date of birth">Дата рождения</label>
       <input id="birth" type="date" value="1991-03-14" min="1900-01-01" required>
       <label class="sr" for="btime" data-en="Time of birth">Время рождения</label>
       <span class="tw"><input id="btime" type="time" placeholder="время" data-en-ph="time" class="empty"><span class="tph" aria-hidden="true">время</span></span>
-      <label class="sr" for="bname" data-en="Name">Имя</label>
-      <input id="bname" type="text" placeholder="имя" data-en-ph="name" autocomplete="off" autocapitalize="words" maxlength="40">
       <label class="sr" for="bcity" data-en="City of birth">Город рождения</label>
       <input id="bcity" list="cities" placeholder="город" data-en-ph="city" autocomplete="off">
       <datalist id="cities"></datalist>
@@ -696,14 +694,14 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
   { const bt = document.getElementById('btime'); const sync = () => bt.classList.toggle('empty', !bt.value); bt.addEventListener('input', sync); bt.addEventListener('change', sync); }
   const railItems = [...document.querySelectorAll('.rail div')];
 
-  // Six systems, ordered along the spectrum. c = colour at night, d = colour at dawn.
+  // Five systems and the psychology/context layer, ordered along the spectrum. c = colour at night, d = colour at dawn.
   const SYS = [
-    { n: 'Смысл слов', en: 'Meaning of words', c: [255, 84, 64],  d: [196, 44, 34] },
-    { n: 'Нумерология', en: 'Numerology', c: [255, 152, 46], d: [196, 100, 10] },
+    { n: 'Западная астрология', en: 'Western astrology', c: [255, 84, 64],  d: [196, 44, 34] },
+    { n: 'Джйотиш', en: 'Jyotish', c: [255, 152, 46], d: [196, 100, 10] },
     { n: 'Матрица судьбы', en: 'Destiny Matrix', c: [255, 222, 84], d: [168, 128, 0] },
     { n: 'Генные ключи', en: 'Gene Keys', c: [80, 226, 140], d: [20, 140, 80] },
     { n: 'Дизайн человека', en: 'Human Design', c: [70, 170, 255], d: [24, 96, 196] },
-    { n: 'Символизм', en: 'Symbolism', c: [160, 110, 255], d: [96, 52, 210] },
+    { n: 'Психология и личный контекст', en: 'Psychology and personal context', c: [160, 110, 255], d: [96, 52, 210] },
   ];
   const NIGHT = [9, 8, 12], DAWN = [241, 239, 244], INK = [23, 20, 31], LIGHT = [246, 243, 255];
 
@@ -714,8 +712,8 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
   const range = (v, a, b) => clamp((v - a) / (b - a));
   const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 
-  // What a birth date alone honestly gives: sun sign, life path number, personality arcana.
-  // Gene keys, human design and symbolism need time and place, so their rings stay dim.
+  // A date-only demonstration supplies the Matrix example.
+  // Gene Keys and Human Design need time and place. Other directions are not calculated in the demo.
   function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   const SIGNS = [[1, 20, 'Водолей'], [2, 19, 'Рыбы'], [3, 21, 'Овен'], [4, 20, 'Телец'], [5, 21, 'Близнецы'], [6, 21, 'Рак'], [7, 23, 'Лев'], [8, 23, 'Дева'], [9, 23, 'Весы'], [10, 23, 'Скорпион'], [11, 22, 'Стрелец'], [12, 22, 'Козерог']];
   const ARCANA = ['', 'Маг', 'Жрица', 'Императрица', 'Император', 'Жрец', 'Влюблённые', 'Колесница', 'Справедливость', 'Отшельник', 'Колесо Фортуны', 'Сила', 'Повешенный', 'Трансформация', 'Умеренность', 'Дьявол', 'Башня', 'Звезда', 'Луна', 'Солнце', 'Суд', 'Мир', 'Шут'];
@@ -729,47 +727,23 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
   const TYPE_EN = { 'Генератор': 'Generator', 'Манифестирующий генератор': 'Manifesting Generator', 'Манифестор': 'Manifestor', 'Проектор': 'Projector', 'Рефлектор': 'Reflector' };
   const AUTH_EN = { 'эмоциональный': 'emotional', 'сакральный': 'sacral', 'селезёночный': 'splenic', 'эго': 'ego', 'самопроецируемый': 'self-projected', 'ментальный': 'mental', 'лунный': 'lunar' };
   const sign = s => tx(s, SIGN_EN[s]);
-  let LOCKED = [true, false, false, true, true, true];
+  let LOCKED = [true, true, false, true, true, true];
   const digitSum = s => [...String(s)].reduce((a, c) => a + +c, 0);
   // Numbers above 22 fold by digit sum: the 23rd gives 5, the 29th gives 11
   const arcOf = n => { while (n > 22) n = digitSum(n); return n; };
-  const red = (n, master = true) => { while (n > 9 && !(master && [11, 22, 33].includes(n))) n = digitSum(n); return n; };
   function reading(y, m, d) {
-    let si = 11; SIGNS.forEach(([sm, sd], k) => { if (m > sm || (m === sm && d >= sd)) si = k; });
-    const lp = red(digitSum(`${y}${m}${d}`));
-    // Destiny matrix: A day, B month, V year, G their sum, D the centre; purpose joins sky (B+G) and earth (A+V)
     const A = arcOf(d), B = arcOf(m), V = arcOf(digitSum(y)), G = arcOf(A + B + V), D = arcOf(A + B + V + G);
-    const NOW = new Date().getFullYear();
-    return {
-      si, sign: SIGNS[si][2], lp, arc: A, M: { A, B, V, G, D, P: arcOf(arcOf(B + G) + arcOf(A + V)) },
-      bday: red(d), pyear: red(red(m, false) + red(d, false) + red(NOW, false), false), now: NOW,
-    };
+    return { arc: A, M: { A, B, V, G, D, P: arcOf(arcOf(B + G) + arcOf(A + V)) } };
   }
-  // ---- Name: letters as numbers. An archaic 22-letter row gives the arcana of the name, the Pythagorean row its number ----
-  const RU_ORD = 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя';
-  const RU2PH = { 'а': 1, 'б': 2, 'в': 2, 'г': 3, 'д': 4, 'е': 5, 'ё': 5, 'э': 5, 'ж': 7, 'з': 7, 'и': 10, 'й': 10, 'ы': 10, 'к': 11, 'л': 12, 'м': 13, 'н': 14, 'о': 16, 'п': 17, 'ф': 17, 'р': 20, 'с': 15, 'т': 22, 'у': 6, 'ю': 6, 'х': 8, 'ц': 18, 'ч': 18, 'ш': 21, 'щ': 21, 'я': 10 };
-  const LAT2PH = { a: 1, b: 2, c: 3, g: 3, d: 4, e: 5, h: 5, f: 6, u: 6, v: 6, w: 6, y: 6, z: 7, i: 10, j: 10, k: 11, l: 12, m: 13, n: 14, x: 15, o: 16, p: 17, q: 19, r: 20, s: 21, t: 22 };
-  const PH_VAL = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 200, 300, 400];
-  const LAT_DI = [['shch', 'щ'], ['sch', 'щ'], ['sh', 'ш'], ['ch', 'ч'], ['zh', 'ж'], ['kh', 'х'], ['ts', 'ц'], ['yo', 'ё'], ['yu', 'ю'], ['ya', 'я'], ['ye', 'е']];
-  const LAT_ONE = { a: 'а', b: 'б', c: 'к', d: 'д', e: 'е', f: 'ф', g: 'г', h: 'х', i: 'и', j: 'дж', k: 'к', l: 'л', m: 'м', n: 'н', o: 'о', p: 'п', q: 'к', r: 'р', s: 'с', t: 'т', u: 'у', v: 'в', w: 'в', x: 'кс', y: 'й', z: 'з' };
-  const toCyr = w => { let out = '', i = 0; while (i < w.length) { const di = LAT_DI.find(([l]) => w.startsWith(l, i)); if (di) { out += di[1]; i += di[0].length; } else { out += LAT_ONE[w[i]] || w[i]; i++; } } return out; };
   const DATA = window.LC_DATA || null;
-  function nameCode(raw) {
-    const w = (raw || '').toLowerCase().trim(); if (!w) return null;
-    const path = [...w].map(ch => RU2PH[ch] || LAT2PH[ch]).filter(Boolean);
-    if (!path.length) return null;
-    const num = red([...toCyr(w)].reduce((a, ch) => { const k = RU_ORD.indexOf(ch); return k < 0 ? a : a + k % 9 + 1; }, 0));
-    return { text: raw.trim(), arc: arcOf(path.reduce((a, k) => a + PH_VAL[k - 1], 0)) || 22, num };
-  }
   const TAU = Math.PI * 2, TOP = -Math.PI / 2;
   const ringAngle = lon => TOP + lon / 360 * TAU; // 0° Aries at the top, signs run clockwise
-  function makeMarks(y, m, d, R, C, NM) {
+  function makeMarks(y, m, d, R, C) {
     return SYS.map((_, i) => {
-      if (i === 1) return Array.from({ length: R.lp }, (_, k) => ({ a: TOP + k / R.lp * TAU, s: .9, arc: 0 }));
       if (i === 2) return [{ a: TOP, s: 1, arc: R.arc / 22 * TAU * .92 }, { a: TOP, s: 1.1, arc: 0 }];
-      if (NM && i === 0) return [{ a: TOP + (NM.arc - 1) / 22 * TAU, s: 1.1, arc: 0 }];
-      const r = rng(y * 401 + m * 37 + d * 11 + i * 7919);
-      return Array.from({ length: 3 }, () => ({ a: r() * TAU, s: .45, arc: 0, dim: true }));
+      if (i === 3 && C) return C.keys.map(k => ({ a: TOP + (k.gate - 1) / 64 * TAU, s: .65, arc: 0 }));
+      if (i === 4 && C) return [...new Set(C.acts.map(k => k.gate))].map(k => ({ a: TOP + (k - 1) / 64 * TAU, s: .45, arc: 0 }));
+      return [];
     });
   }
 
@@ -919,36 +893,31 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
   let lastCode = null, CODE = null, ptOpen = false, AV = null;
   const arcName = n => tx(ARCANA[n], ARCANA_EN[n]);
   const keyName = g => DATA ? DATA.keys[g][LANG][0] : '';
-  const RINGS_RU = ['', 'одно кольцо', 'два кольца', 'три кольца', 'четыре кольца', 'пять колец', 'все шесть колец'], RINGS_EN = ['', 'one ring', 'two rings', 'three rings', 'four rings', 'five rings', 'all six rings'];
-  function setCode(y, m, d, mine, C, meta, name) {
-    lastCode = [y, m, d, mine, C, meta, name];
-    const R = reading(y, m, d), NM = nameCode(name);
-    CODE = { y, m, d, mine, C, meta, R, NM };
-    LOCKED = [!NM, false, false, !C, !C, true]; // symbolism is still being developed: its ring stays closed
-    MARKS = makeMarks(y, m, d, R, C, NM);
+  function setCode(y, m, d, mine, C, meta) {
+    lastCode = [y, m, d, mine, C, meta];
+    const R = reading(y, m, d);
+    CODE = { y, m, d, mine, C, meta, R };
+    LOCKED = [true, true, false, !C, !C, true];
+    MARKS = makeMarks(y, m, d, R, C);
     const wait = tx('нужны время и место', 'needs time and place');
-    const rows = [
-      NM ? tx(`Аркан имени ${NM.arc} · ${arcName(NM.arc)}`, `Arcana of the name ${NM.arc} · ${arcName(NM.arc)}`) : tx('нужно имя', 'needs a name'),
-      tx(`Число пути ${R.lp}`, `Life path ${R.lp}`),
+    const dev = tx('в разработке · вне демо', 'in development · not in demo');
+    const rows = [dev, dev,
       tx(`Аркан личности ${R.arc} · ${arcName(R.arc)}`, `Personality arcana ${R.arc} · ${arcName(R.arc)}`),
       C ? tx(`Дело ${C.keys[0].gate}.${C.keys[0].line} · ${keyName(C.keys[0].gate)}`, `Purpose in action ${C.keys[0].gate}.${C.keys[0].line} · ${keyName(C.keys[0].gate)}`) : wait,
       C ? tx(`${C.type} · профиль ${C.profile}`, `${TYPE_EN[C.type]} · profile ${C.profile}`) : wait,
-      tx('слой в разработке', 'in development'),
-    ];
+      tx('основа профиля · в диалоге', 'foundation of the profile · through dialogue')];
     lastRows = rows;
-    document.getElementById('readout').innerHTML = SYS.map((s, i) =>
-      `<li class="go ${LOCKED[i] ? 'lock' : ''}" data-sys="${i}" tabindex="0" role="link" style="--c:rgb(${s.c.join(',')})"><b>${sysName(i)}</b><span>${esc(rows[i])}</span></li>`).join('')
-      + `<li class="go lock wide" data-sys="6" tabindex="0" role="link" style="--c:rgb(240,236,255)"><b>${tx('Психология и контекст', 'Psychology and context')}</b><span>${tx('основа профиля · в диалоге с человеком', 'the foundation of the profile · through dialogue')}</span></li>`;
+    document.getElementById('readout').innerHTML = SYS.map((sy,i) =>
+      `<li class="go ${LOCKED[i] ? 'lock' : ''} ${i===5?'wide':''}" data-sys="${i}" tabindex="0" role="link" style="--c:rgb(${sy.c.join(',')})"><b>${sysName(i)}</b><span>${esc(rows[i])}</span></li>`).join('');
     document.getElementById('code-note').textContent = codeNote();
     if (ptOpen) { fillPortrait(); if (AV) AV.setModel(avatarModel()); }
   }
   const esc = t => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   function codeNote() {
-    const { y, m, d, mine, C, meta, NM } = CODE, date = `${pad(d)}.${pad(m)}.${y}`, open = LOCKED.filter(x => !x).length;
+    const { y, m, d, mine, C, meta } = CODE, date = `${pad(d)}.${pad(m)}.${y}`;
     if (!mine) return tx(`пример · ${date} · введите свою дату`, `example · ${date} · enter your date`);
-    const need = [!NM && tx('имя', 'a name'), !C && tx('время и город рождения', 'birth time and city')].filter(Boolean);
-    return tx(`ваш код · ${date}${C ? ' ' + meta.time + ' · ' + cityFull(meta.city) : ''} · ${RINGS_RU[open]}${need.length ? ' · ' + need.join(', ') + ' откроют остальные' : ''}`,
-      `your code · ${date}${C ? ' ' + meta.time + ' · ' + cityFull(meta.city) : ''} · ${RINGS_EN[open]}${need.length ? ' · add ' + need.join(' and ') + ' to open the rest' : ''}`);
+    return tx(`ваш код · ${date}${C ? ' ' + meta.time + ' · ' + cityFull(meta.city) + ' · 3 направления в демо' : ' · Матрица судьбы · время и город откроют Дизайн и Ключи'}`,
+      `your code · ${date}${C ? ' ' + meta.time + ' · ' + cityFull(meta.city) + ' · 3 demo layers' : ' · Destiny Matrix · add time and city for Design and Keys'}`);
   }
   setCode(1991, 3, 14, false);
   document.getElementById('birth-form').addEventListener('submit', e => {
@@ -957,7 +926,7 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
     const [y, m, d] = document.getElementById('birth').value.split('-').map(Number);
     const ok = y >= 1900 && y <= new Date().getFullYear() && m >= 1 && m <= 12 && d >= 1 && d <= 31;
     if (!ok) { note.textContent = tx('Введите дату рождения между 1900 годом и сегодняшним днём', 'Enter a birth date between 1900 and today'); return; }
-    const tv = document.getElementById('btime').value, cq = document.getElementById('bcity').value, nm = document.getElementById('bname').value;
+    const tv = document.getElementById('btime').value, cq = document.getElementById('bcity').value;
     let C = null, meta = null;
     if (tv || cq.trim()) {
       const city = findCity(cq);
@@ -970,7 +939,7 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
     }
     rebuildAt = performance.now();
     NOTES.forEach((f, k) => bell(f, .15 + k * .12, .12));
-    setTimeout(() => setCode(y, m, d, true, C, meta, nm), reduce ? 0 : 700);
+    setTimeout(() => setCode(y, m, d, true, C, meta), reduce ? 0 : 700);
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     loadAvatar().catch(() => {});
     setTimeout(() => openPortrait(true), reduce ? 50 : 1700);
@@ -1051,11 +1020,6 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
       g.fillStyle = `rgba(246,243,255,${a})`; g.fillText(lastRows[i], 140, y + 42);
       y += 82;
     });
-    g.fillStyle = 'rgba(240,236,255,.45)'; g.beginPath(); g.arc(110, y - 10, 9, 0, TAU); g.fill();
-    g.fillStyle = 'rgba(246,243,255,.25)'; g.font = '500 22px "IBM Plex Mono", Menlo, monospace';
-    g.fillText(tx('ЧЕЛОВЕК · КОНТЕКСТ', 'THE PERSON · CONTEXT'), 140, y - 2);
-    g.fillStyle = 'rgba(246,243,255,.45)'; g.font = '400 30px "Golos Text", Arial, sans-serif';
-    g.fillText(tx('личный контекст · в диалоге', 'personal context · through dialogue'), 140, y + 40);
     g.textAlign = 'center';
     g.fillStyle = '#f6f3ff'; g.font = '500 34px "Unbounded", "Helvetica Neue", Arial, sans-serif';
     g.fillText('LightCode Mind', cx, 1760);
@@ -1093,14 +1057,6 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
     return avP || (avP = Promise.all([loadScript('lc/three.min.js'), loadScript('lc/body.js')]).then(() => loadScript('lc/avatar.js')).catch(e => { avP = null; throw e; }));
   }
   const cap = t => t ? t[0].toUpperCase() + t.slice(1) : t, low = t => t ? t[0].toLowerCase() + t.slice(1) : t;
-  const NUM_KW = {
-    ru: { 1: 'самостоятельность и почин', 2: 'чуткость и партнёрство', 3: 'слово и творчество', 4: 'порядок и труд', 5: 'свобода и перемены', 6: 'забота и ответственность', 7: 'анализ и глубина', 8: 'сила и результат', 9: 'широта и завершение', 11: 'вдохновение и чутьё', 22: 'большой замысел в деле', 33: 'любовь и наставничество' },
-    en: { 1: 'independence and initiative', 2: 'sensitivity and partnership', 3: 'words and creativity', 4: 'order and work', 5: 'freedom and change', 6: 'care and responsibility', 7: 'analysis and depth', 8: 'power and results', 9: 'breadth and completion', 11: 'inspiration and instinct', 22: 'a large vision made real', 33: 'love and mentoring' },
-  };
-  const PYEAR = {
-    ru: ['', ['год начала', 'Закладывается новый девятилетний цикл.'], ['год союзов', 'Начатое пускает корни, нужны терпение и партнёры.'], ['год выражения', 'Время показывать себя и много общаться.'], ['год труда', 'Время строить основу и наводить порядок.'], ['год перемен', 'Движение, свобода, новое.'], ['год дома', 'На первом плане близкие и обязательства.'], ['год тишины', 'Учёба, анализ, взгляд внутрь.'], ['год результата', 'Деньги, влияние, большие решения.'], ['год завершения', 'Время отпускать и подводить итоги.']],
-    en: ['', ['a year of beginning', 'A new nine-year cycle is being laid down.'], ['a year of alliances', 'What was started takes root; patience and partners matter.'], ['a year of expression', 'Time to show yourself and talk to people.'], ['a year of work', 'Time to build foundations and put things in order.'], ['a year of change', 'Movement, freedom, the new.'], ['a year of home', 'Loved ones and commitments come first.'], ['a year of quiet', 'Study, analysis, a look inward.'], ['a year of results', 'Money, influence, big decisions.'], ['a year of completion', 'Time to let go and take stock.']],
-  };
   const STRAT = {
     'Генератор': ['Ждать отклика: энергия включается на то, что зовёт.', 'Wait to respond: energy switches on for what calls you.'],
     'Манифестирующий генератор': ['Откликаться и действовать быстро, по ходу отсекая лишнее.', 'Respond, then move fast, dropping what is not needed along the way.'],
@@ -1129,21 +1085,11 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
   const needTime = () => tx('Добавьте время и город рождения – этот слой считается по положению планет.', 'Add birth time and city – this layer is calculated from the planets.');
 
   function sections() {
-    const { R, C, NM } = CODE, L = LANG, M = R.M, li = L === 'en' ? 1 : 0;
+    const { R, C } = CODE, L = LANG, M = R.M, li = L === 'en' ? 1 : 0;
     const arc = n => DATA ? DATA.arc[n][L] : [arcName(n), ''];
     const arow = (id, k, n) => ({ id, k, v: `${n} · ${arc(n)[0]}`, t: cap(arc(n)[1]) });
-    const kw = n => `${n} · ${NUM_KW[L][n] || ''}`;
-    const out = [];
-    out.push(NM ? { rows: [
-      arow('name', tx('Аркан имени', 'Arcana of the name'), NM.arc),
-    ].filter(Boolean) } : { rows: [], need: tx('Добавьте имя – откроется его аркан.', 'Add a name to open its arcana.') });
-    const p = DATA ? DATA.path[R.lp][L] : ['', ''], py = PYEAR[L][R.pyear];
-    out.push({ rows: [
-      { id: 'lp', k: tx('Число пути', 'Life path'), v: `${R.lp} · ${p[0]}`, t: cap(p[1]) },
-      { id: 'bd', k: tx('Число дня рождения', 'Birthday number'), v: kw(R.bday), t: tx('Символическая тема для размышления о сильных сторонах.', 'A symbolic theme for reflecting on strengths.') },
-      { id: 'py', k: tx(`Личный год ${R.now}`, `Personal year ${R.now}`), v: `${R.pyear} · ${py[0]}`, t: py[1] },
-      NM ? { id: 'lp', k: tx('Число имени', 'Number of the name'), v: kw(NM.num), t: tx('Как имя звучит для мира.', 'How the name sounds to the world.') } : null,
-    ].filter(Boolean) });
+    const dev = tx('В разработке. В демонстрации пока не рассчитывается.', 'In development. Not calculated in this demo.');
+    const out = [{ rows: [], need: dev }, { rows: [], need: dev }];
     out.push({ rows: [
       arow('mD', tx('Центр', 'Centre'), M.D), arow('mA', tx('Личность', 'Personality'), M.A), arow('mB', tx('Дар', 'Gift'), arcOf(M.B + M.D)),
       arow('mV', tx('Рост', 'Growth'), M.V), arow('mG', tx('Урок', 'Lesson'), M.G), arow('mD', tx('Предназначение', 'Purpose'), M.P),
@@ -1158,7 +1104,7 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
         { id: 'hd', k: tx('Центры', 'Centres'), v: tx(`определено ${def.length} из 9`, `${def.length} of 9 defined`), t: def.map(c => CENTER[c][li]).join(' · ') },
       ] });
     } else out.push({ rows: [], need: needTime() });
-    out.push({ rows: [], need: tx('Слой в разработке: связь карты человека с символами и их сакральными значениями.', 'This layer is in development: how a person’s chart connects with symbols and their sacred meanings.') });
+    out.push({ rows: [], need: tx('Самоописание, цели, ценности и жизненный опыт человека. Этот слой формируется в диалоге и не рассчитывается по дате рождения.', 'Self-description, goals, values and lived experience. This layer is built through dialogue, not calculated from birth data.') });
     return out;
   }
 
@@ -1166,8 +1112,7 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
     const { R, C, mine } = CODE, L = LANG, li = L === 'en' ? 1 : 0, M = R.M;
     ptSecs = sections();
     $('pt-k').textContent = mine ? tx('Ваш световой код', 'Your light code') : tx('Пример кода', 'Sample code');
-    const head = (DATA ? DATA.path[R.lp][L][0] : '').replace(/^.*?\. /, '');
-    $('pt-h').textContent = tx(`${head}. В центре – ${arcName(M.D)}`, `${head}. At the centre – the ${arcName(M.D)}`);
+    $('pt-h').textContent = tx('Ваш световой код · демонстрация', 'Your light code · demo');
     let lead;
     if (C && DATA) {
       const k = C.keys[0], d = DATA.keys[k.gate][L];
@@ -1175,7 +1120,7 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
         `${TYPE_EN[C.type]} with a ${C.profile} profile. Decision-making suggestion – ${AUTH_HOW[C.auth][1]}. In Gene Keys, purpose in action – “${d[0]}”: ${low(d[2])}`);
     } else {
       const a = DATA ? DATA.arc[M.D][L] : [arcName(M.D), ''];
-      lead = `${a[0]} – ${a[1]}. ` + tx('Время и город рождения откроют ещё два слоя.', 'Birth time and city will open two more layers.');
+      lead = `${a[0]} – ${a[1]}. ` + tx('Время и город рождения позволят показать Дизайн человека и Генные ключи.', 'Birth time and city enable Human Design and Gene Keys.');
     }
     $('pt-lead').textContent = lead;
     $('pt-meta').textContent = codeNote();
@@ -1186,25 +1131,17 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
         ${sec.rows.length ? `<dl class="pt-rows">${sec.rows.map(r => `<div class="pt-row" data-id="${r.id}"><dt>${esc(r.k)}</dt><dd><strong>${esc(r.v)}</strong>${r.t ? `<span>${esc(r.t)}</span>` : ''}</dd></div>`).join('')}</dl>` : ''}
         ${sec.need ? `<p class="pt-need">${esc(sec.need)}</p>` : ''}
       </section>`;
-    }).join('') + `<section class="pt-sys lock" style="--c:rgb(240,236,255)"><div class="pt-sh"><button class="pt-name" type="button" disabled>${tx('Психология и контекст', 'Psychology and context')}</button><button class="pt-info" type="button" data-info="6">${tx('о слое', 'about')}</button></div>
-      <p class="pt-need">${tx('Основа персонального профиля – собственные слова, психологические особенности и жизненный опыт человека. В этой демонстрации они не собираются.', 'A personal profile is founded on the person’s own words, psychological traits and life experience. These are not collected in this demo.')}</p></section>`;
+    }).join('');
     ptEl.querySelectorAll('.pt-seg button').forEach(b => b.classList.toggle('on', b.dataset.sex === SEX));
     hideTip();
   }
 
   // What the avatar draws: one layer of points and lines per system. Closed systems show as hollow rings
   function avatarModel() {
-    const { R, C, NM } = CODE, M = R.M, pts = [], lines = [];
+    const { R, C } = CODE, M = R.M, pts = [], lines = [];
     const P = (sys, id, p, t, o = {}) => pts.push({ sys, id, p, t, ...o });
-    // 0 · name: a point of light at the throat
-    if (NM) {
-      P(0, 'name', [0, 2.3, .95], String(NM.arc), { r: 1.1, ly: 18 });
-    } else P(0, 'need0', [0, 2.3, .95], '', { hollow: true, dim: true });
-    // 1 · numerology: a ring on the ground, as many lights as the life path number
-    const fr = 1.7, fy = -2.66, ring = (r, y, n = 72) => Array.from({ length: n }, (_, k) => [Math.cos(k / n * TAU) * r, y, Math.sin(k / n * TAU) * r]);
-    lines.push({ sys: 1, pts: ring(fr, fy), closed: true, a: .5 });
-    for (let k = 0; k < R.lp; k++) { const a = Math.PI / 2 + k / R.lp * TAU; P(1, 'lp', [Math.cos(a) * fr, fy, Math.sin(a) * fr], k ? '' : String(R.lp), { r: k ? .7 : 1.1, mute: !!k, ly: 18 }); }
-    P(1, 'bd', [-.95, fy, .5], String(R.bday), { r: .8, ly: 16 }); P(1, 'py', [.95, fy, .5], String(R.pyear), { r: .8, ly: 16 });
+    // Two development layers: quiet, empty orbits (no calculated markers).
+    [0,1].forEach(i=>{const rr=1.65+i*.27, tilt=.45+i*.5;const path=Array.from({length:96},(_,k)=>{const a=k/96*TAU;return [Math.cos(a)*rr,1.1+Math.sin(a)*rr*Math.sin(tilt),Math.sin(a)*rr*Math.cos(tilt)]});lines.push({sys:i,pts:path,closed:true,a:.13});P(i,'need'+i,path[12], '', {hollow:true,dim:true,r:.8});});
     // 2 · destiny matrix: a diamond around the body, the centre at the solar plexus
     const mp = { mA: [-2.1, 1.2, 0], mB: [0, 3.95, 0], mV: [2.1, 1.2, 0], mG: [0, -1.5, 0], mD: [0, 1.2, .55] };
     lines.push({ sys: 2, pts: [mp.mA, mp.mB, mp.mV, mp.mG], closed: true, a: .42 }, { sys: 2, pts: [mp.mA, mp.mV], a: .16 }, { sys: 2, pts: [mp.mB, mp.mG], a: .16 });
@@ -1216,7 +1153,7 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
     // 4 · human design: nine centres on the body, the defined ones lit, channels between them
     for (const c in CENTER) { const on = C && C.defined.has(c); P(4, C ? 'c_' + c : 'need4', CENTER[c][4], '', on ? { r: .95 } : { hollow: true, dim: !C, r: .8 }); }
     if (C) C.chans.forEach(([a, b]) => { const x = centerOf(a), z = centerOf(b); if (x !== z) lines.push({ sys: 4, pts: [CENTER[x][4], CENTER[z][4]], a: .6 }); });
-    // 5 · symbolism: in development – an empty orbit around the figure
+    // 5 · psychology and personal context: not derived from birth data
     const zr = 2.85, tilt = .33, orb = a => { const x = Math.cos(a) * zr; return [x * Math.cos(tilt), 1.2 + x * Math.sin(tilt), Math.sin(a) * zr]; };
     lines.push({ sys: 5, pts: Array.from({ length: 96 }, (_, k) => orb(k / 96 * TAU)), closed: true, a: .16 });
     P(5, 'need5', orb(-.5), '', { hollow: true, dim: true, r: .9 });
@@ -1295,63 +1232,39 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
 
 
   // ---- System pages ----
-  const SLUGS = ['meaning-of-words', 'numerology', 'destiny-matrix', 'gene-keys', 'human-design', 'symbolism', 'psychology'];
-  const PSY_C = [240, 236, 255];
-  const INFO = [
-    { ru: { lead: 'Имя как код: каждая буква – число, а слова с равной суммой связаны по смыслу.', o: 'Гематрия, греческая изопсефия и арабский абджад – тысячелетние традиции счёта букв.', s: 'Что несёт имя человека и какие слова звучат с ним в резонанс.', t: 'Число имени и слова-резонансы – личный словарь человека.' },
-      en: { lead: 'The name as a code: every letter is a number, and words with equal sums may be associated within this tradition.', o: 'Hebrew gematria, Greek isopsephy and Arabic abjad – millennia-old traditions of counting letters.', s: 'What a person\u2019s name carries and which words resonate with it.', t: 'The number of the name and its resonant words – a personal vocabulary.' } },
-    { ru: { lead: 'Числа из даты рождения и имени – язык, в котором у каждой цифры свой смысл.', o: 'Пифагорейская школа, VI век до н. э., и каббалистическая традиция.', s: 'Главный мотив жизни – число пути, сильные стороны и уроки.', t: 'Число пути и ключевые числа даты – короткий и понятный вход в портрет.' },
-      en: { lead: 'Numbers drawn from the birth date and name – a language where every digit carries its own meaning.', o: 'The Pythagorean school, 6th century BC, and the Kabbalistic tradition.', s: 'The main motif of a life – the life path number, strengths and lessons.', t: 'The life path and key numbers of the date – a short, clear way into the portrait.' } },
-    { ru: { lead: 'Дата рождения раскладывается на 22 аркана и собирается в октаграмму – схему энергий личности.', o: 'Современный метод на основе 22 старших арканов Таро, 2000-е годы.', s: 'Таланты, кармические задачи, отношения и деньги – в образах арканов.', t: 'Аркан личности и узлы матрицы – язык образов, который легко читать.' },
-      en: { lead: 'The birth date unfolds into 22 arcana and assembles into an octagram – a map of personal energies.', o: 'A modern method built on the 22 major arcana of the Tarot, 2000s.', s: 'Talents, karmic tasks, relationships and money – told through the arcana.', t: 'The personality arcana and matrix nodes – a language of images that is easy to read.' } },
-    { ru: { lead: '64 ключа, у каждого три уровня: тень, дар и вершина. Это путь от страха к дару.', o: 'Ричард Радд, 2009. Опирается на И-цзин и дизайн человека.', s: 'Призвание, путь развития и то, как тень превращается в дар.', t: 'Ключи призвания и развития – язык роста, а не ярлыков.' },
-      en: { lead: '64 keys, each with three levels: shadow, gift and higher expression. A path from fear to gift.', o: 'Richard Rudd, 2009. Built on the I Ching and Human Design.', s: 'Calling, the path of growth, and how a shadow turns into a gift.', t: 'The Purpose in action and Evolution keys – a language of growth rather than labels.' } },
-    { ru: { lead: 'Бодиграф из 9 центров и 64 ворот, рассчитанный по планетам в момент рождения и примерно за 88 дней до него.', o: 'Ра Уру Ху, 1987. Синтез астрологии, И-цзин, каббалы и системы чакр.', s: 'Тип, стратегию и авторитет – как человеку принимать решения и тратить энергию.', t: 'Тип, профиль и авторитет – практичные подсказки для решений.' },
-      en: { lead: 'A bodygraph of 9 centres and 64 gates, calculated from the planets at birth and about 88 days before it.', o: 'Ra Uru Hu, 1987. A synthesis of astrology, the I Ching, Kabbalah and the chakra system.', s: 'Type, strategy and authority – how a person makes decisions and spends energy.', t: 'Type, profile and authority – practical cues for decisions.' } },
-    { ru: { lead: 'Язык знаков: архетипические образы, сакральная геометрия и общий словарь символов всех систем.', o: 'Каббала, герметизм, юнгианская психология.', s: 'Символы, которые откликаются человеку, и что они значат для него сейчас.', t: 'Символический слой портрета. Сейчас в разработке.' },
-      en: { lead: 'A language of signs: archetypal images, sacred geometry and a shared vocabulary of symbols across all systems.', o: 'Kabbalah, Hermeticism, Jungian psychology.', s: 'The symbols that resonate with a person and what they mean for them now.', t: 'The symbolic layer of the portrait. In development for now.' } },
-    { ru: { name: 'Психология и контекст', lead: 'Основа профиля: психологические подходы, собственные слова и жизненный контекст человека.', o: 'Типологии, архетипы Юнга, работа с тенью и то, что человек рассказывает в диалоге.', s: 'Этап пути: что сейчас важно, где человек застрял и что ему помогает.', t: 'Слова и опыт человека имеют приоритет над расчётными интерпретациями.' },
-      en: { name: 'Psychology and context', lead: 'The foundation of the profile: psychological approaches, self-description and the person’s life context.', o: 'Typologies, Jungian archetypes, shadow work and what a person shares in dialogue.', s: 'The stage of the path: what matters now, where a person is stuck and what helps.', t: 'A person’s own words and experience take priority over calculated interpretations.' } },
-  ];
-  const HOW = [
-    { ru: 'Буквы имени переводятся в числа по гематрии, а слова с той же суммой становятся личными словами-резонансами.', en: 'The letters of the name become numbers through gematria, and words with the same sum become personal resonant words.' },
-    { ru: 'Цифры даты рождения складываются и сворачиваются до одной цифры. Мастер-числа 11, 22 и 33 не сворачиваются.', en: 'The digits of the birth date are added up and reduced to one digit. Master numbers 11, 22 and 33 stay as they are.' },
-    { ru: 'День, месяц и год рождения сводятся к числам от 1 до 22 и расставляются по восьми точкам октаграммы.', en: 'The day, month and year of birth are reduced to numbers from 1 to 22 and placed on the eight points of the octagram.' },
-    { ru: 'По положению Солнца и Земли в момент рождения и когда Солнце было на 88° раньше находятся четыре ключа активации.', en: 'The positions of the Sun and Earth at birth and when the Sun stood 88° earlier give the four activation keys.' },
-    { ru: '13 позиций небесных тел дважды – в момент рождения и когда Солнце было на 88° раньше – дают 26 активаций. Из них складываются каналы и определённые центры.', en: '13 celestial positions taken twice – at birth and when the Sun stood 88° earlier – give 26 activations. They form the channels and defined centres.' },
-    { ru: 'Символы всех систем сведены в один словарь соответствий и подбираются к портрету по смыслу.', en: 'The symbols of all systems are gathered into one vocabulary of correspondences and matched to the portrait by meaning.' },
-    { ru: 'Короткие опросы и разговор с гидом в продукте. Модель уточняется с каждым ответом человека.', en: 'Short questionnaires and conversation with the guide in the product. The model sharpens with every answer.' },
-  ];
+  const SLUGS = ['western-astrology', 'jyotish', 'destiny-matrix', 'gene-keys', 'human-design', 'psychology'];
   const SYS_STARS = Array.from({ length: 220 }, () => ({ x: Math.random(), y: Math.random(), z: Math.random(), p: Math.random() * TAU }));
-  const sysTitle = i =>i < 6 ? sysName(i) : INFO[6][LANG].name;
-  const sysColor = i => i < 6 ? SYS[i].c : PSY_C;
+  const sysTitle = i => sysName(i);
+  const sysColor = i => SYS[i].c;
   let labelBoxes = [];
   let sysIdx = -1, sysPushed = false;
   const sysEl = document.getElementById('sys'), sysCv = document.getElementById('sys-cv'), sctx = sysCv.getContext('2d');
 
   const NEW = [
   {
-    "q": "Что можно исследовать через символику имени?",
-    "p": "В демо рассчитывается аркан имени; в продукте имя может помочь выбрать предпочитаемое человеком обращение.",
-    "n": "По имени нельзя надёжно установить характер.",
-    "o": "Традиции счёта букв: гематрия, изопсефия, абджад. Сумма букв сводится к одному из 22 арканов.",
+    "dev": 1,
+    "q": "Что можно исследовать через натальную карту?",
+    "p": "Рассматриваем символические темы характера, жизненных сфер и взаимодействия. Проверяем их через опыт человека.",
+    "n": "Натальная карта не доказывает свойства личности и не предсказывает события.",
+    "o": "Западная астрология: положения планет, знаки, дома и аспекты. Интерпретации ядра в разработке; расчёт не представлен в демо.",
     "en": {
-      "q": "What can the symbolism of a name invite us to explore?",
-      "p": "This demo calculates a name arcana; a product can use a person's preferred name.",
-      "n": "A name cannot reliably establish character.",
-      "o": "Letter-number traditions include gematria, isopsephy and abjad. The sum is reduced to one of 22 arcana."
+      "q": "What can a natal chart invite us to explore?",
+      "p": "We explore symbolic themes of personality, life areas and interaction, in light of a person’s experience.",
+      "n": "A natal chart does not establish personality or predict events.",
+      "o": "Western astrology: planetary positions, signs, houses and aspects. Core interpretations are in development; no calculation is shown in this demo."
     }
   },
   {
-    "q": "Какие темы для самонаблюдения предлагает символика чисел?",
-    "p": "Числа могут служить отправной точкой для вопросов о привычках, стремлениях и жизненных ситуациях.",
-    "n": "Числа не устанавливают характер, судьбу или сроки событий.",
-    "o": "Разные нумерологические традиции. Здесь используется сложение цифр даты и имени.",
+    "dev": 1,
+    "q": "Какие ракурсы самопознания предлагает Джйотиш?",
+    "p": "Исследуем символические темы жизненных сфер и периодов в рамках традиции, сопоставляя их с личным опытом.",
+    "n": "Расчёт не устанавливает судьбу, свойства личности или будущие события.",
+    "o": "Ведическая астрология: сидерический зодиак, дома и традиционные периоды. Это направление разрабатывается и пока не входит в демо.",
     "en": {
-      "q": "What themes for reflection does number symbolism suggest?",
-      "p": "Numbers can serve as starting points for questions about habits, goals and life situations.",
-      "n": "Numbers do not establish personality, destiny or event timing.",
-      "o": "Different numerological traditions exist. This demo uses sums of digits and letters."
+      "q": "What perspectives on self-discovery does Jyotish offer?",
+      "p": "We explore symbolic themes of life areas and periods within the tradition, in light of personal experience.",
+      "n": "A chart does not establish destiny, personality or future events.",
+      "o": "Vedic astrology: the sidereal zodiac, houses and traditional periods. This direction is in development and is not part of the demo."
     }
   },
   {
@@ -1388,19 +1301,6 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
       "p": "The type and other positions can suggest questions for reflection. The person's preferences take priority.",
       "n": "A chart does not determine how a person must make decisions or spend their energy.",
       "o": "A modern system developed by Ra Uru Hu in 1987. Positions are calculated from celestial positions."
-    }
-  },
-  {
-    "dev": 1,
-    "q": "Какие символы человек замечает и какие смыслы сам им придаёт?",
-    "p": "",
-    "n": "",
-    "o": "Исследуем традиции символизма и связи между образами. Этот слой пока в разработке.",
-    "en": {
-      "q": "What symbols does a person notice, and what meanings do they give them?",
-      "p": "",
-      "n": "",
-      "o": "We explore symbolic traditions and relationships between images. This layer is in development."
     }
   },
   {
@@ -1561,25 +1461,25 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
     });
     sysCv.addEventListener('pointerleave', () => { mxHover = null; mxMove = 0; }); }
   function fillSys(i) {
-    const inf = INFO[i][LANG], c = sysColor(i), N = NEW[i];
+    const c = sysColor(i), N = NEW[i];
     sysEl.style.setProperty('--c', `rgb(${c.join(',')})`);
-    document.getElementById('sys-k').innerHTML = (i < 6 ? tx('Система самопознания', 'Self-discovery system') : tx('Основа профиля', 'The foundation of the profile')) + (N.dev ? `<span class="sys-dev">${tx('в разработке', 'in development')}</span>` : '');
+    document.getElementById('sys-k').innerHTML = (i < 5 ? tx('Система самопознания', 'Self-discovery system') : tx('Основа профиля', 'The foundation of the profile')) + (N.dev ? `<span class="sys-dev">${tx('в разработке', 'in development')}</span>` : '');
     document.getElementById('sys-h').textContent = sysTitle(i);
     document.getElementById('sys-lead').textContent = tx(N.q, N.en.q);
     const mine = lastCode && lastCode[3];
     document.getElementById('sys-yk').textContent = mine ? tx('В вашем коде', 'In your code') : tx('В примере кода · 14.03.1991', 'In the sample code · 14.03.1991');
-    const sec = i < 6 ? sections()[i] : { rows: [], need: tx('Собирается в диалоге в продукте.', 'Built through dialogue in the product.') };
-    if (N.dev) sec.need = tx('Слой закрыт: связь карты с символами и их значениями ещё не выверена. Откроем, когда соответствия будут проверены.', 'This layer is closed: how the chart connects with symbols and their meanings has not been checked yet. We will open it once the correspondences are verified.');
+    const sec = sections()[i];
+    if (N.dev) sec.need = tx('В разработке. В демонстрации пока не рассчитывается.', 'In development. Not calculated in this demo.');
     if (i !== 2) { mxTip(null); mxOpen = -1; mxTab = null; mxGroup = null; } else if (CODE) { mxMain = sec.rows.filter(r => r.k !== tx('Предназначение', 'Purpose')); sec.rows = []; sec.need = ''; if (LANG === 'en' && !window.LC_MX_EN) loadMxEn().then(() => { if (sysIdx === 2 && mxSel) mxTip(mxSel); }); }
     document.getElementById('sys-y').innerHTML = sec.rows.map(r => `<div class="sys-yr"><i>${esc(r.k)}</i><div><strong>${esc(r.v)}</strong>${r.t ? `<span>${esc(r.t)}</span>` : ''}</div></div>`).join('') + (sec.need ? `<div class="sys-yn">${esc(sec.need)}</div>` : '') + (i === 2 && CODE ? mxSide() : '');
     const f = (LANG === 'ru' ? [['В продукте', N.p], ['Не отвечает на', N.n], ['Откуда и как считается', N.o]] : [['In the product', N.en.p], ['What it does not answer', N.en.n], ['Origin and how it is calculated', N.en.o]]).filter(x => x[1]);
     document.getElementById('sys-facts').innerHTML = f.map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
-    document.getElementById('sys-prev').textContent = '← ' + sysTitle((i + 6) % 7);
-    document.getElementById('sys-next').textContent = sysTitle((i + 1) % 7) + ' →';
+    document.getElementById('sys-prev').textContent = '← ' + sysTitle((i + 5) % 6);
+    document.getElementById('sys-next').textContent = sysTitle((i + 1) % 6) + ' →';
   }
   let SAV = null;
   async function showSysAvatar(i) {
-    if (!CODE || i === 2) { sysEl.classList.remove('av'); if (SAV) SAV.stop(); return; }
+    if (!CODE || i === 0 || i === 1 || i === 2 || i === 5) { sysEl.classList.remove('av'); if (SAV) SAV.stop(); return; }
     try {
       await loadAvatar();
       if (!window.LCAvatar || !window.LCAvatar.ok()) return;
@@ -1621,8 +1521,8 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
     if (k >= 0) openSys(k, false); else closeSys(true);
   });
   document.getElementById('sys-close').addEventListener('click', () => closeSys(false));
-  document.getElementById('sys-prev').addEventListener('click', () => { const k = (sysIdx + 6) % 7; try { history.replaceState(null, '', '#' + SLUGS[k]); } catch (e) {} openSys(k, false); });
-  document.getElementById('sys-next').addEventListener('click', () => { const k = (sysIdx + 1) % 7; try { history.replaceState(null, '', '#' + SLUGS[k]); } catch (e) {} openSys(k, false); });
+  document.getElementById('sys-prev').addEventListener('click', () => { const k = (sysIdx + 5) % 6; try { history.replaceState(null, '', '#' + SLUGS[k]); } catch (e) {} openSys(k, false); });
+  document.getElementById('sys-next').addEventListener('click', () => { const k = (sysIdx + 1) % 6; try { history.replaceState(null, '', '#' + SLUGS[k]); } catch (e) {} openSys(k, false); });
   addEventListener('keydown', e => {
     if (sysIdx < 0) return;
     if (e.key === 'Escape') { closeSys(false); e.stopImmediatePropagation(); }
@@ -1632,7 +1532,7 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
 
   // Entry points: chips under «Спектр», readout rows, labels on the rays
   function renderChips() {
-    document.getElementById('chips').innerHTML = `<button class="chip foundation" type="button" data-sys="6" style="--c:rgb(240,236,255)">${tx('Человек · психология и контекст', 'The person · psychology and context')}</button>` + SYS.map((s, i) => `<button class="chip" type="button" data-sys="${i}" style="--c:rgb(${s.c.join(',')})">${sysName(i)}</button>`).join('');
+    document.getElementById('chips').innerHTML = SYS.map((sy,i) => `<button class="chip ${i===5?'foundation':''}" type="button" data-sys="${i}" style="--c:rgb(${sy.c.join(',')})">${sysName(i)}</button>`).join('');
   }
   renderChips();
   document.getElementById('chips').addEventListener('click', e => { const b = e.target.closest('[data-sys]'); if (b) openSys(+b.dataset.sys, true); });
@@ -1730,29 +1630,12 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
       g.fillStyle = gr; g.beginPath(); g.arc(A[0], A[1], rr, 0, TAU); g.fill();
     };
 
-    if (i === 0) {
-      core(.45, [255, 214, 140]);
-      ring(1.18, 0, 120, 1, 1.6); ring(1.42, 0, 120, .5, 1);
-      for (let k = 0; k < 12; k++) {
-        const a = k / 12 * TAU, ca = Math.cos(a), sa = Math.sin(a);
-        line([ca * 1.18, 0, sa * 1.18], [ca * 1.42, 0, sa * 1.42], .7, 1);
-        const am = a + TAU / 24; text([Math.cos(am) * 1.3, 0, Math.sin(am) * 1.3], 'אבגדהוזחטיכל'[k], 17, .95, [255, 236, 220], 'serif');
-      }
-      [[.38, .25, 2.1, [255, 240, 220]], [.55, -.18, 1.3, [255, 255, 255]], [.72, .12, .9, [255, 170, 120]], [.9, -.08, .6, [255, 220, 150]], [1.04, .05, .42, [190, 210, 255]]].forEach(([r, tl, sp, c], k) => {
-        ring(r, tl, 72, .28, .8, c);
-        const a = t * sp * .25 + k * 1.3;
-        dot([Math.cos(a) * r, Math.sin(a) * r * Math.sin(tl), Math.sin(a) * r * Math.cos(tl)], 3.2, 1, c);
-      });
-    } else if (i === 1) {
-      const s = .95, cube = [];
-      for (const x of [-s, s]) for (const y of [-s, s]) for (const z of [-s, s]) cube.push([x, y, z]);
-      cube.forEach((a, m) => cube.forEach((b, n) => { if (n > m && [0, 1, 2].filter(d => a[d] !== b[d]).length === 1) line(a, b, .55, 1); }));
-      for (const z of [-s / 3, s / 3]) for (const q of [-s / 3, s / 3]) { line([-s, q, z], [s, q, z], .18, .8); line([q, -s, z], [q, s, z], .18, .8); }
-      const LO = [[4, 9, 2], [3, 5, 7], [8, 1, 6]];
-      LO.forEach((row, r) => row.forEach((n, c) => {
-        const p = [(c - 1) * s * .66, (r - 1) * s * .66, Math.sin(t * .8 + n) * .12];
-        dot(p, 2.6, .9); text([p[0], p[1] - .17, p[2]], String(n), 30, 1, [255, 246, 230], '"Unbounded", Arial, sans-serif');
-      }));
+    if (i === 0 || i === 1) {
+      core(.45,[255,218,168]);
+      ring(1.18,0,120,.95,1.3);ring(1.40,0,120,.55,.9);ring(.84,.33,96,.33,.8);
+      for(let k=0;k<12;k++){const a=k/12*TAU,ca=Math.cos(a),sa=Math.sin(a);line([ca*1.18,0,sa*1.18],[ca*1.40,0,sa*1.40],.7,1);if(i===0){const q=a+TAU/24;text([Math.cos(q)*1.29,0,Math.sin(q)*1.29],ZGLYPH[k],16,.85,[255,239,226]);}}
+      if(i===1){const vertices=[[0,-1.1,0],[1.1,0,0],[0,1.1,0],[-1.1,0,0]];vertices.forEach((p,k)=>line(p,vertices[(k+1)%4],.8,1.3));for(let k=0;k<4;k++)line(vertices[k],[0,0,0],.42,.8);}
+      [.42,.65,.92].forEach((r,k)=>{ring(r,.26+k*.25,72,.24,.75);const a=t*.22+k*2;dot([r*Math.cos(a),r*Math.sin(a)*Math.sin(.26+k*.25),r*Math.sin(a)*Math.cos(.26+k*.25)],2,.65);});
     } else if (i === 2) {
       if (CODE) {
         const X = fullMatrix(), v = X.v, q = Math.SQRT1_2, DIR = [[-1, 0], [-q, -q], [0, -1], [q, -q], [1, 0], [q, q], [0, 1], [-q, q]];
@@ -1829,14 +1712,6 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
         for (const dz of [-.06, .06]) v.forEach((p, m) => { const q = v[(m + 1) % v.length]; line([x + p[0], y + p[1], z + dz], [x + q[0], y + q[1], z + dz], .7 + .3 * pulse, 1.4); });
         dot([x, y, z], 3 + pulse * 2, .9);
       });
-    } else if (i === 5) {
-      const R = 1.15, rot = t * .15;
-      const v = ICO.v.map(([x, y, z]) => [x * Math.cos(rot) - z * Math.sin(rot), y, x * Math.sin(rot) + z * Math.cos(rot)].map(c => c * R));
-      ICO.e.forEach(([a, b]) => line(v[a], v[b], .85, 1.3));
-      v.forEach(p => dot(p, 2.6));
-      ring(R, 0, 100, .3, .9); ring(R, Math.PI / 2, 100, .3, .9);
-      ICO.e.forEach(([a, b]) => line(v[a].map(c => c * .45), v[b].map(c => c * .45), .35, .8, [255, 255, 255]));
-      core(.3);
     } else {
       core(.6, [200, 190, 255]);
       const br = 1 + .04 * Math.sin(t * 1.2);
@@ -1907,7 +1782,7 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
     // On phones the fan opens downward into the empty middle and fades out before the copy
     // Each colour leaves the exit face at its own point, as real dispersion does
     const fl = Math.hypot(rgt.x - top.x, rgt.y - top.y), fu = { x: (rgt.x - top.x) / fl, y: (rgt.y - top.y) / fl };
-    const exits = [...SYS, null].map((_, i) => { const o = (i === 6 ? -3.6 : i - 2.5) * h * .035; return { x: E2.x + fu.x * o, y: E2.y + fu.y * o }; });
+    const exits = SYS.map((_, i) => { const o = (i - 2.5) * h * .035; return { x: E2.x + fu.x * o, y: E2.y + fu.y * o }; });
     G = { narrow, P, h, tri: [top, lft, rgt], E1, E2, exits, S, C, R0, gap, L: narrow ? H * .5 : Math.hypot(W - E2.x, H) * .9 };
   }
 
@@ -1915,13 +1790,13 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
   function bandPoint(i, t, grow, m, time) {
     const spread = G.narrow ? .95 : .34, base = G.narrow ? .55 : .16;
     // i = 6 is the foundation of the profile: a ray just above red that curls into the inner ring
-    const ang = i === 6 ? base - spread / 2 - (G.narrow ? .16 : .075) : base + (i / (SYS.length - 1) - .5) * spread;
+    const ang = base + (i / (SYS.length - 1) - .5) * spread;
     const len = t * G.L * grow;
     const bend = Math.sin(t * Math.PI) * 0; // straight rays
     const ex = G.exits[i];
     const lx = ex.x + Math.cos(ang) * len, ly = ex.y + Math.sin(ang) * len + bend;
     if (m <= 0) return [lx, ly];
-    const r = (i === 6 ? G.R0 * .62 : G.R0 + i * G.gap) * RS;
+    const r = (G.R0 + i * G.gap) * RS;
     const th = -Math.PI * .85 + t * Math.PI * 2 + (time * .06 + spinOff * (1 + i * .15)) * (i % 2 ? 1 : -1) * m;
     const rx = RC.x + Math.cos(th) * r, ry = RC.y + Math.sin(th) * r;
     return [lerp(lx, rx, m), lerp(ly, ry, m)];
@@ -1958,7 +1833,7 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
   let AC = null, master, droneF, space, soundOn = false;
   const NOTES = [440, 523.25, 587.33, 659.25, 783.99, 880];
   const ringed = SYS.map(() => false);
-  let psyRang = false, labelsRang = false;
+  let labelsRang = false;
   function initAudio() {
     AC = new (window.AudioContext || window.webkitAudioContext)();
     master = AC.createGain(); master.gain.value = 0; master.connect(AC.destination);
@@ -2213,7 +2088,7 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
         const li = clamp(labelsA * 1.6 - i * .1);
         const txt = sysName(i).toUpperCase();
         let vis = li; // fades out a label that has no room on its ray (short phone screens)
-        ctx.font = `500 ${G.narrow ? 10 : 11.5}px "IBM Plex Mono", Menlo, monospace`;
+        ctx.font = `500 ${G.narrow ? (i===5?8.5:10) : (i===5?10:11.5)}px "IBM Plex Mono", Menlo, monospace`;
         const tw = ctx.measureText(txt).width;
         const [ax, ay] = bandPoint(i, 0, fanIn, mi, T), [bx, by] = bandPoint(i, 1, fanIn, mi, T);
         const ang = Math.atan2(by - ay, bx - ax), len = Math.hypot(bx - ax, by - ay) || 1;
@@ -2292,43 +2167,6 @@ h2 { font-size: clamp(26px, 3.6vw, 44px); }
       ctx.beginPath(); ctx.arc(RC.x, RC.y, G.R0 * .9 * RS, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Human context: the luminous inner foundation forms first.
-    const psy = ease(clamp(morph * 2.2));
-    if (psy > .97 && !psyRang) { psyRang = true; bell(1046.5, 0, .07); } else if (psy < .5) psyRang = false;
-    if (fanIn > 0) {
-      const pc = mix([244, 240, 255], [70, 58, 110], dawn);
-      const NP = 120, pp = [];
-      for (let j = 0; j <= NP; j++) pp.push(bandPoint(6, j / NP, fanIn, psy, T));
-      const fadeAt = j => psy > .98 ? 1 : 1 - (j / NP) * (G.narrow ? 1 : .6) * (1 - psy);
-      ctx.lineCap = 'butt';
-      for (const [wd, a, op] of [[7, .07 * (1 - dawn), 'lighter'], [1.6, .9, dawn > .5 ? 'source-over' : 'lighter']]) {
-        if (a <= .001) continue;
-        ctx.globalCompositeOperation = op; ctx.lineWidth = wd;
-        for (let j = 0; j < NP; j++) {
-          ctx.strokeStyle = rgba(pc, a * fadeAt(j));
-          ctx.beginPath(); ctx.moveTo(pp[j][0], pp[j][1]); ctx.lineTo(pp[j + 1][0], pp[j + 1][1]); ctx.stroke();
-        }
-      }
-      // A quiet inner glow instead of a measurement scale.
-      // label on the ray, clickable like the others
-      if (labelsA > 0 && fanIn > .9) {
-        const li = clamp(labelsA * 1.6 - .1);
-        const txt = tx('ЧЕЛОВЕК · КОНТЕКСТ', 'THE PERSON · CONTEXT');
-        ctx.font = `500 ${G.narrow ? 10 : 11.5}px "IBM Plex Mono", Menlo, monospace`;
-        const tw = ctx.measureText(txt).width;
-        const [ax, ay] = bandPoint(6, 0, fanIn, psy, T), [bx, by] = bandPoint(6, 1, fanIn, psy, T);
-        const ang = Math.atan2(by - ay, bx - ax), len = Math.hypot(bx - ax, by - ay) || 1;
-        let tl;
-        if (G.narrow) tl = clamp(Math.min(.5, (W - 14 - (tw + 7) * Math.cos(ang) - ax) / (Math.cos(ang) * len)), .18, 1);
-        else { const xMin = ax + 24, xMax = W - 24 - tw * Math.cos(ang) + ptrS.x * 14; tl = clamp((clamp(lerp(xMin, xMax, .45), xMin, Math.max(xMin, xMax)) - ax) / (Math.cos(ang) * len)); }
-        const [lx, ly] = bandPoint(6, tl, fanIn, psy, T);
-        if (li > .3) labelBoxes[6] = { x: lx - ptrS.x * 14, y: ly - ptrS.y * 10, ang, w: tw + 12, h: 20 };
-        ctx.save(); ctx.translate(lx, ly); ctx.rotate(ang);
-        ctx.fillStyle = rgba(pc, li); ctx.fillRect(0, -13, 1.5, 13);
-        ctx.fillStyle = rgba([246, 243, 255], .95 * li); ctx.fillText(txt, 7, -6);
-        ctx.restore();
-      }
-    }
     ctx.restore();
     ctx.globalCompositeOperation = 'source-over';
 
